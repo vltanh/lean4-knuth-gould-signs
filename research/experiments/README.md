@@ -31,7 +31,13 @@ cp delta_interval.txt analyze.py replay-analytic/
 
 The Python enclosure uses rational series and directed integer rounding. Its interval has width $2^{-5000}$. The first 5,000 rows contain 12,502,500 cells, with zero ambiguous signs. Row 1 is negative, 1,265 rows have one linear change, and 3,734 have two. The two independent enclosures produced identical row summaries. The optional comparison uses NumPy, SciPy and pandas. Across first-column indices 100 through 5,000, the leading phase misses index 275 and the first corrected phase has no observed mismatch. Lambert W evaluation in this comparison uses floating point.
 
-The standard-library command `python3 check_runs.py` compares the first column of the checked-in 10,000-row certificate with both phase formulas. Among indices 100 through 10,000, the leading formula misses only 275 and the corrected formula matches all 9,901 signs. The phase predictions use floating-point arithmetic. Counting directly from the certified signs, all 215 complete runs starting at or above 9,000 have length four (78 runs) or five (137 runs). At index 10,000, the asymptotic run length $\tfrac12\log n$ equals about 4.61.
+## Certified saddle signs through row 10,000
+
+Run `python3 certify_phase.py` with the GNU MPFI runtime library on GNU/Linux. The verifier checks 9,901 first-column indices, from 100 through 10,000 inclusive. The leading Gaussian formula disagrees only at index 275. Including the first saddle correction gives the correct sign at every tested index. Every one of the 19,802 prediction intervals excludes zero.
+
+For each index $n$, set $b=2\pi-\arctan(1/u)$ and $a=ub$. The function $a+\tfrac12\log(a^2+b^2)$ increases strictly for $u>0$. The script uses binary64 to propose two positive dyadic endpoints, then verifies with 128-bit outward-rounded interval arithmetic that the function lies strictly below $\log n$ at the left endpoint and strictly above it at the right. This brackets the unique first upper saddle $s=a+ib$. The script evaluates both phase formulas on the resulting interval and compares their strict signs with the integer certificate.
+
+The standard-library command `python3 check_runs.py` also counts runs directly in the certified signs. All 215 complete runs starting at or above 9,000 have length four (78 runs) or five (137 runs). At index 10,000, the asymptotic run length $\tfrac12\log n$ equals about 4.61.
 
 ## First row to attain the height bound
 
