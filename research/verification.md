@@ -1,6 +1,6 @@
 # Verification
 
-The root `lake build` completed successfully on Lean 4.35.0-rc2 with the pinned mathlib revision. The remaining diagnostics were style lints about unused section variables and tactic syntax. The axiom audit of the following nine triangle and integral declarations reported only Lean’s `propext`, `Classical.choice`, and `Quot.sound`. None uses a project-specific axiom, an admitted proof, or native evaluation as a proof oracle.
+The root `lake build` passed with Lean 4.35.0-rc2 and the pinned mathlib revision. Some modules produce style lints about tactic syntax or unused variables. Lean also compiled the complete `GouldScalarRuns.lean` theorem file without warnings. The two audit scripts inspected 30 declarations, including the row theorem, signed peak rate, first-column run spacing, and change count. Each reported exactly `propext`, `Classical.choice`, and `Quot.sound`.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -39,7 +39,7 @@ The [amplitude manuscript](scalar-amplitude.md) explains the transfer between ra
 
 Lean checked the unconditional declarations in `GouldScalarRuns.lean`. The estimates in the table above give `scalar_gaussian_approximation_real` for the actual Gould contour. The theorems `scalar_all_changes` and `scalar_half_log_spacing` cover every sufficiently late change of the original residual, with zero terms omitted. The theorems `scalar_phase_count` and `scalar_change_count_asymptotic` bound the difference between the count and $\Phi(N)/\pi$ and give its asymptotic constant 2.
 
-Use `lake build GouldScalarRuns` for the sign-run target, then `lake env lean research/ScalarRunAudit.lean` to inspect the six main declarations. Use `lake build` and `lake env lean research/Audit.lean` for the row, amplitude, and saddle declarations. The density, arcsine distribution, and quantitative exceptional-set bound remain manuscript results.
+Use `lake build GouldScalarRuns` for the sign-run target, then `lake env lean research/ScalarRunAudit.lean` to inspect the six main declarations. All six reported exactly `propext`, `Classical.choice`, and `Quot.sound`. Use `lake build` and `lake env lean research/Audit.lean` for the row, amplitude, and saddle declarations. The density, arcsine distribution, and quantitative exceptional-set bound remain manuscript results.
 
 To inspect a dependency list, first run `lake build`, then pass the desired declaration to Lean. For example:
 

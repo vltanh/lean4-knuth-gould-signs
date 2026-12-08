@@ -2,7 +2,7 @@
 
 > Earlier research manuscript. Its analytic theorems have manuscript proofs and await independent review. For the exact row theorems see [the project overview](../README.md). The [shorter sign-run proof](phase-spacing.md) and the [separate proof for both signed peaks](scalar-amplitude.md) give independent routes to the main first-column conclusions. The programs used in Section 6 are in [experiments](experiments/).
 
-**Research draft, December 8, 2026.** This is a mathematical derivation with an independently reproducible finite check, not a refereed paper or a kernel-checked formalization. The all-row structural theorem is exact; the phase and amplitude estimates are asymptotic. No explicit analytic threshold is asserted. Priority beyond the cited sources has not been certified.
+**Research draft, December 8, 2026.** Lean verifies the exact row structure, the leading first-column sign-run and count laws, and the sharp signed peak rate. This manuscript additionally gives paper proofs for the higher-order correction, derivatives of the interpolated residual phase, and estimates uniform across a row. The asymptotics have no explicit starting index. The [verification report](verification.md) records the scope of the formal proofs.
 
 ## 1. Statement and notation
 
