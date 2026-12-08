@@ -33,4 +33,10 @@ theorem eulerGompertz_unique (t : ℝ) :
   · rintro rfl n
     exact ⟨(eulerGompertz_row_signs n).1, (eulerGompertz_row_signs n).2.1⟩
 
+/-- At the actual integral slope, row 18 attains the upper bound for a horizontal barrier. -/
+theorem integral_three_crossings :
+    Crosses 18 3 (fun k => residual Integral.delta 16 k - 375) := by
+  rw [integral_eq_critical]
+  exact Sharp.critical_three_crossings
+
 end KnuthGould

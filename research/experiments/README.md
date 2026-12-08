@@ -15,6 +15,8 @@ cmp replay/row_signs.csv row_signs_10000.csv
 
 The first program constructs one complete pair of positive integer rows. With $D=2^{5000}$, it takes the smallest floor of $D A/B$ and the largest ceiling over that row. Strict interiority of the critical slope proves $L/D<\delta<U/D$. The second program propagates the integer endpoints $DA-UB$ and $DA-LB$. A positive lower endpoint or a negative upper endpoint certifies a sign. An interval containing zero is counted as ambiguous. The status and CSV columns refer to nonzero signs in printed column order.
 
+The row-11,000 run certified all **50,005,000** cells through row 10,000. Row 1 had no change. Of the remaining rows, 2,368 had one change and 7,631 had two. No interval was ambiguous. The SHA-256 digest of the checked-in CSV is `21965926144624d9d2e437b790feafa2e7a7afdcf14935b59f6e99e7b13af1ea`. The dyadic interval from row 11,000 has width below $2^{-4170}$.
+
 Row 6,000 already suffices to reproduce every row summary through row 5,000. Only for the optional floating-point magnitude samples does the historical `verify.cpp` assume that the input denominator is $2^{5000}$.
 
 ## Earlier analytic enclosure and phase comparison

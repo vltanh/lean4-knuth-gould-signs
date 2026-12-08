@@ -40,7 +40,7 @@ This would bound $f^{(n)}$ away from zero on one side for all $x\ge0$. Repeated 
 
 If a row minus a barrier $P$ changes sign across indices $a<b$, the sum of its first differences on $[a,b)$ has a strict sign. Pick a witness in the gap. Consecutive changes yield alternating witnesses for the preceding row minus the new barrier $P(k)-P(k+1)$. Applying this $d+1$ times kills any polynomial of degree $d$. The remaining row admits at most two changes, hence the original row admits at most $d+3$. In shorter rows the number of available gaps already gives the bound.
 
-On row 4 the four pairs $(A,B)$ are $(9,15),(6,10),(4,7),(3,5)$. At slope $8/13$ and height $-5/26$, multiplying the signed deviations by 26 gives $(-1,1,-3,3)$. The bound of three for a horizontal barrier is therefore sharp.
+On row 4 the four pairs $(A,B)$ are $(9,15),(6,10),(4,7),(3,5)$. At slope $8/13$ and height $-5/26$, multiplying the signed deviations by 26 gives $(-1,1,-3,3)$. The bound of three for a horizontal barrier is therefore sharp. It is also attained at the actual integral slope. On row 18, columns 1, 2, 17 and 18 lie alternately above, below, above and below 375. The earlier rows suffice to compute these four pairs of integers, and row 27 gives a rational enclosure narrow enough to prove the comparisons.
 
 
 ### Sharpness in every degree
@@ -48,6 +48,8 @@ On row 4 the four pairs $(A,B)$ are $(9,15),(6,10),(4,7),(3,5)$. At slope $8/13$
 Fix $t=5/8$ and let $m=d+1$. Row 3 has residuals $(-1/8,1/8,-1/4)$. Start with the alternating vector $y_j=(-1)^{j+1}/2^{d+4}$ for $0\le j\le d+3$. Add $(-1)^{d+4}/8$ to its last entry. This increases its magnitude and preserves every sign. Use the difference $Dg(j)=g(j)-g(j+1)$. On the unmodified alternating vector each difference doubles the amplitude, so $D^m y$ begins $(-1/8,1/8,-1/8)$. Only its last coordinate sees the endpoint correction. Its coefficient is $(-1)^m$, giving the corrected value $-1/4$. Thus $D^m y$ is exactly the width-three residual row. Applying the triangle recurrence $m$ times shows that $D^m(R_{d+4}-y)=0$ on its whole domain of three indices.
 
 Newton interpolation now supplies a polynomial $P$ of degree at most $d$ that agrees with $R_{d+4}-y$ at every column. Indeed, interpolate at the first $d+1$ columns. The vanishing $(d+1)$st difference determines each subsequent value from its predecessors. The row minus this polynomial is $y$ and alternates at all $d+3$ gaps. For $d>0$ the crossing bound at degree $d-1$ forces the degree to be exactly $d$. No shorter row has enough gaps.
+
+At the Euler–Gompertz slope the minimal row behaves differently. Rows 2 and 4 give $1/2<\delta<3/5$ by strict interiority (the largest ratio in row 4 is $3/5$). Consequently the three values in row 3 have signs $+,+,-$. If all $d+4$ cells in the minimal row alternated across the polynomial, every successive row of first differences would alternate too. After $d+1$ differences the polynomial vanishes and row 3 would alternate, a contradiction. Thus at the actual slope any extremizing example must occur strictly later than row $d+4$.
 
 ## Lean entry points
 
@@ -62,3 +64,5 @@ Newton interpolation now supplies a polynomial $P$ of degree at most $d$ that ag
 | `GouldPositive.lean`, `GouldGrowth.lean` | Preservation of positive lower bounds and the bounded-derivative contradiction |
 | `GouldIdentification.lean` | Equality of the critical slope and the integral |
 | `GouldCertificate.lean` | Single-row integer certificates for rational bounds |
+
+The two explicit sharpness modules are `GouldSharp.lean` (height 375 at the integral slope) and `GouldSharpness.lean` (every polynomial degree at slope 5/8).
