@@ -30,6 +30,7 @@ The integer replay certified all **50,005,000** cells through printed row 10,000
 - [Proofs and formalization map](research/exact-results.md)
 - [Earlier saddle-point research](research/saddle-draft.md), including a proposed phase law, asymptotic crossing spacing, and the uniform estimate across each row
 - [Finite certificates and replay instructions](research/experiments/README.md)
+- [Lean verification and axiom audit](research/verification.md)
 - [Open questions and proof status](research/questions.md)
 
 The Lean package pins the compiler and mathlib in `lean-toolchain` and `lake-manifest.json`. From the root, run `lake exe cache get` followed by `lake build`. `KnuthGould.lean` imports the project. Paper row $n$ is Lean row $n-2$ in the public `KnuthGould` namespace.
