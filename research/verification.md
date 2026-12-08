@@ -33,7 +33,7 @@ The [amplitude manuscript](scalar-amplitude.md) explains the transfer between ra
 
 ### First-column spacing formalization
 
-The branch also contains a full proof draft for the spacing theorem and change count. `GouldScalarRuns.lean` states the unconditional conclusions in `scalar_half_log_spacing`, `scalar_all_changes`, `scalar_phase_count`, and `scalar_change_count_asymptotic`. The last two statements place the count within a bounded distance of the explicit phase divided by $\pi$ and give its asymptotic constant 2. The draft contains proof bodies for the saddle approximation, the passage to integer signs, and the treatment of exact zeros. Verification of this group is in progress. The checked scalar peak theorem above is independent of it.
+The branch also contains a full proof draft for the spacing theorem and change count. `GouldScalarRuns.lean` states the unconditional conclusions in `scalar_half_log_spacing`, `scalar_all_changes`, `scalar_phase_count`, and `scalar_change_count_asymptotic`. The last two statements place the count within a bounded distance of the explicit phase divided by $\pi$ and give its asymptotic constant 2. The draft contains proof bodies for the saddle approximation, the passage to integer signs, and the treatment of exact zeros. The command `lake build GouldScalarRuns` checks this target with the pinned toolchain. Verification of this group is in progress. The checked scalar peak theorem above is independent of it.
 
 To inspect a dependency list, first run `lake build`, then pass the desired declaration to Lean. For example:
 

@@ -1,6 +1,6 @@
 # Knuth–Gould signs
 
-Knuth asked why the residuals of the Gould and Bell numbers make bands of positive and negative entries in his set-partition triangle. The files here give an exact answer for the number of bands in **every** row and characterize the unique slope that keeps both signs present forever.
+Knuth asked for a study of the sign pattern in the Gould-number asymptotics shown in his answer to exercise 7.2.2.1–190. The results here describe the sign bands in **every** row and how long a sign persists down the first column.
 
 Let the Gould and Bell rows start at printed row 2 with $(1,1)$ and $(2,1)$. For either triangle, start the next row at the right with the old leftmost entry, then add the old entries from right to left. Write $R_{n,k}(t)=A_{n,k}-t B_{n,k}$, with printed columns $1\le k\le n$. The critical slope is the Euler–Gompertz integral
 
@@ -27,7 +27,7 @@ The integer replay certified all **50,005,000** cells through printed row 10,000
 
 ## The original scalar residual
 
-Write $\rho_n=A_n-\delta B_n$. The first column asks how the **same sign persists across successive rows**. In the manuscript proof, if $m_j$ marks the first nonzero term of each successive run, then $m_{j+1}-m_j\sim \tfrac12\log m_j$. The number of changes through $N$ is asymptotic to $2N/\log N$, and each sign has density $1/2$. [Proof of the sign-run law](research/phase-spacing.md).
+Write $\rho_n=A_n-\delta B_n$. The first column asks how the **same sign persists across successive rows**. In the manuscript proof, if $m_j$ marks the first nonzero term of each successive run, then $m_{j+1}-m_j\sim \tfrac12\log m_j$. The number of changes through $N$ is asymptotic to $2N/\log N$, and each sign has density $1/2$. [Proof of the sign-run law](research/phase-spacing.md). In the finite certificate, the 215 complete runs starting between rows 9,000 and 10,000 have length four or five. For comparison, $\tfrac12\log(10{,}000)\approx4.61$.
 
 Lean verifies that the largest positive residuals and the deepest negative residuals have the same logarithmic size relative to $B_n$. For each sign $s\in\{-1,1\}$,
 $$
