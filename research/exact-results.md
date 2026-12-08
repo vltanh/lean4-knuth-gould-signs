@@ -60,6 +60,7 @@ At the Euler–Gompertz slope the minimal row behaves differently. Rows 2 and 4 
 | `GouldRatios.lean` | Quantitative nested enclosures, strict bracketing, uniqueness and uniform convergence |
 | `GouldMixed.lean` | Equality of the two column conventions and the single-sign alternative for off-critical parameters |
 | `GouldIntegral.lean` | Convergent Euler–Gompertz integral, bounded solution and its differential equation |
+| `GouldClassical.lean` | Change of variables to the usual exponential integral and convergence of its truncations |
 | `GouldFlow.lean` | Finite jet system, derivatives and exact initial data |
 | `GouldPositive.lean`, `GouldGrowth.lean` | Preservation of positive lower bounds and the bounded-derivative contradiction |
 | `GouldIdentification.lean` | Equality of the critical slope and the integral |

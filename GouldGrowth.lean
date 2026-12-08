@@ -43,8 +43,8 @@ theorem bounded_no_positive_derivative_tail (f : Nat → ℝ → ℝ)
       intro h
       obtain ⟨b,hb,ht⟩ := primitive_eventually_above
         (g := fun x => s * f 0 x) (g' := fun x => s * f 1 x)
-        (fun x hx => (der 0 x hx).const_mul s) hA hC h (|s|*M+1)
-      have top : s * f 0 b ≤ |s|*M := calc
+        (fun x hx => (der 0 x hx).const_mul s) hA hC h (|s| * M+1)
+      have top : s * f 0 b ≤ |s| * M := calc
         _ ≤ |s * f 0 b| := le_abs_self _
         _ = |s| * |f 0 b| := abs_mul _ _
         _ ≤ |s| * M := mul_le_mul_of_nonneg_left (bounded b hb) (abs_nonneg s)

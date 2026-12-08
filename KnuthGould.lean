@@ -1,3 +1,5 @@
+import GouldClassical
+import GouldExactCycles
 import GouldIdentification
 import GouldInterlace
 import GouldCertificate
@@ -16,6 +18,13 @@ theorem eulerGompertz_row_signs (n : ℕ) :
     ¬ AlternatingFour (n+2) (residual Integral.delta n) := by
   rw [integral_eq_critical]
   exact critical_signs n
+
+/-- The largest circular alternating sample has two entries in every row. -/
+theorem eulerGompertz_exactly_two (n : ℕ) :
+    CyclicSamples (n+2) 1 (residual Integral.delta n) ∧
+    ∀ q : ℕ, 2 ≤ q → ¬ CyclicSamples (n+2) q (residual Integral.delta n) := by
+  obtain ⟨hn,hp,h4⟩ := eulerGompertz_row_signs n
+  exact exact_two_cyclic_changes hn hp h4
 
 /-- An integral with the value uniquely characterized by persistent stripes. -/
 theorem eulerGompertz_unique (t : ℝ) :

@@ -35,7 +35,9 @@ theorem positive_orthant_persistence {ι : Type*} [Fintype ι] (v : ι → ℝ �
       have hz' := hz.2.trans hup
       linarith
     refine ⟨u, mem_iInter.mpr (fun i => ?_), htu, min_le_left _ _⟩
-    apply (mem_iInter.mp ht.1 i : v i 0 ≤ v i t).trans
+    change v i 0 ≤ v i u
+    have hti : v i 0 ≤ v i t := mem_iInter.mp ht.1 i
+    apply hti.trans
     apply monotoneOn_of_deriv_nonneg (convex_Icc t u) (hdiff i).continuous.continuousOn
       (hdiff i).differentiableOn _ (left_mem_Icc.mpr htu.le) (right_mem_Icc.mpr htu.le) htu.le
     intro z hz

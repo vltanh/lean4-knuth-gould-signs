@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.FieldSimp
@@ -36,6 +37,7 @@ private theorem tail_antitone : AntitoneOn (fun x => primitive x + kernel x) (Ic
   · exact (continuous_iff_continuousAt.mpr fun x => (h x).continuousAt).continuousOn
   · exact fun x _ => (h x).differentiableAt.differentiableWithinAt
   · intro x hx
+    change deriv (primitive + kernel) x ≤ 0
     rw [(h x).deriv]
     have hx' : 0 ≤ x := interior_subset hx
     have hx'' : 1 ≤ exp x := Real.one_le_exp hx'

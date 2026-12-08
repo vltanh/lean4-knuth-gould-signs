@@ -9,4 +9,4 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "KnuthGould"
-globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixed", "GouldPositive", "GouldGrowth", "GouldFlow", "GouldIntegral", "GouldIdentification", "GouldCertificate", "GouldSharp", "GouldSharpness"]
+globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixed", "GouldPositive", "GouldGrowth", "GouldFlow", "GouldIntegral", "GouldIdentification", "GouldExactCycles", "GouldClassical", "GouldCertificate", "GouldSharp", "GouldSharpness"]
