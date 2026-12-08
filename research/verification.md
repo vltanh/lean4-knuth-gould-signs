@@ -1,6 +1,6 @@
 # Verification
 
-The root `lake build` completed successfully on Lean 4.35.0-rc2 with the pinned mathlib revision. The remaining diagnostics were style lints about unused section variables and tactic syntax. The successful axiom audit of the following nine declarations reported only Lean’s `propext`, `Classical.choice`, and `Quot.sound`. None uses a project-specific axiom, an admitted proof, or native evaluation as a proof oracle.
+The root `lake build` completed successfully on Lean 4.35.0-rc2 with the pinned mathlib revision. The remaining diagnostics were style lints about unused section variables and tactic syntax. The axiom audit of the following nine triangle and integral declarations reported only Lean’s `propext`, `Classical.choice`, and `Quot.sound`. None uses a project-specific axiom, an admitted proof, or native evaluation as a proof oracle.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -13,6 +13,22 @@ The root `lake build` completed successfully on Lean 4.35.0-rc2 with the pinned 
 | `KnuthGould.integral_three_crossings` | Three crossings on row 18 at height 375 |
 | `KnuthGould.Sharp.critical_minimum_row_obstruction` | The minimal candidate row cannot attain the degree bound at the integral slope |
 | `KnuthGould.Integral.tends_classical_integral` | Convergence of the usual Euler–Gompertz integral in the variable $v$ |
+
+## First-column analysis
+
+The scalar residual in Lean is `Contour.rho`. Its values at orders 0 and 1 are $-\delta$ and $1-\delta$, and from order 2 it is the left entry in the corresponding printed row. The formal Bell denominator is `BellReference.scalar`.
+
+| Declaration in the `KnuthGould` namespace | Mathematical content |
+| --- | --- |
+| `Contour.residual_series`, `Contour.residual_eq_sin` | The entire EGF has the actual residuals as Taylor coefficients. An upper-semicircle integral gives their signed values exactly at every integral order. |
+| `Localization.periodJump`, `Localization.circle_bound` | Exact translation by $2\pi i$ and an explicit uniform bound on each circle. |
+| `Amplitude.signed_mass_rate` | For either sign, the logarithmic growth of its positive-coefficient mass relative to the Bell EGF has the sharp constant $-2\pi^2$. |
+| `BellReference.dobinski`, `PointMass.central` | Dobiński's formula for the triangle's Bell numbers and an explicit lower bound at the positive Bell saddle. |
+| `CoefficientPeak.peak_rate`, `CoefficientPeak.index_limit` | The maximum individual weighted coefficient has the same rate as its sum, and its index is asymptotic to $r e^r$. |
+| `Saddle.gaussianLogRatio_limit`, `Saddle.gaussianPhase_deriv_limit` | At the first nonreal saddle, the Gaussian model has the sharp amplitude penalty and its explicit phase satisfies $(\log x)\Phi'(x)\to 2\pi$. |
+| `LocalModel.saddle_window` | An explicit finite-window integral bound controls the Taylor error for the actual saddle exponent. |
+
+The [amplitude manuscript](scalar-amplitude.md) explains the transfer between radii and integer coefficients. The [phase manuscript](phase-spacing.md) explains how an integer saddle estimate implies the observed spacing, including at a possible exact zero.
 
 To inspect a dependency list, first run `lake build`, then pass the desired declaration to Lean. For example:
 
