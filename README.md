@@ -19,7 +19,7 @@ The second display follows by substituting $v=e^x-1$. A strict crossing counts a
 | Which slope keeps both colors in every row? | Exactly $\delta$. It lies strictly inside the ratio interval of every row. For $t\ne\delta$, every sufficiently late cell has the sign of $\delta-t$. |
 | How uniformly do the ratios converge? | Every valid cell satisfies $\lvert A_{n,k}/B_{n,k}-\delta\rvert\le 1/n$. Each row computes rational upper and lower bounds. Every two steps the ratio hull lies strictly inside its predecessor. |
 | What happens at a nonzero height? | For every slope $t$ and height $h$, the row $R(t)-h$ has at most **three** linear crossings. Row 4 attains three for $t=8/13$, $h=-5/26$. |
-| What if the height varies with the column? | For a polynomial $P$ of degree $d$, $R_{n,k}(t)-P(k)$ has at most $\min(n-1,d+3)$ linear crossings. The result uses successive finite differences and allows exact ties. Sharpness for general $d$ is open here. |
+| What if the height varies with the column? | For a polynomial $P$ of degree $d$, $R_{n,k}(t)-P(k)$ has at most $\min(n-1,d+3)$ linear crossings. The result uses successive finite differences and allows exact ties. For every $d$ a barrier attains $d+3$ on row $d+4$, at the same slope $t=5/8$. |
 
 The exact results require no asymptotic threshold. The polynomial statement is unchanged by shifting the column origin by one. At the critical slope there are precisely two **cyclic** changes. On a line the row has one or two. When both endpoints are nonzero, it has one precisely when the endpoint signs differ. From row 3 onward the right endpoint is the preceding row’s left endpoint.
 

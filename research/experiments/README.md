@@ -1,0 +1,30 @@
+# Replaying the sign checks
+
+The integer programs require a C++17 compiler, GMP and its C++ headers. Use a fresh output directory for each replay. The verifier writes `row_signs.csv` and `samples.csv` in its current directory.
+
+## A certificate from the triangle itself
+
+```sh
+# Run from research/experiments.
+g++ -std=c++17 -O3 hull_bracket.cpp -lgmpxx -lgmp -o hull_bracket
+g++ -std=c++17 -O3 verify.cpp -lgmpxx -lgmp -o verify
+mkdir -p replay
+(cd replay && ../hull_bracket 11000 5000 > delta_interval.txt && ../verify 10000)
+cmp replay/row_signs.csv row_signs_10000.csv
+```
+
+The first program constructs one complete pair of positive integer rows. With $D=2^{5000}$, it takes the smallest floor of $D A/B$ and the largest ceiling over that row. Strict interiority of the critical slope proves $L/D<\delta<U/D$. The second program propagates the integer endpoints $DA-UB$ and $DA-LB$. A positive lower endpoint or a negative upper endpoint certifies a sign. An interval containing zero is counted as ambiguous. The status and CSV columns refer to nonzero signs in printed column order.
+
+Row 6,000 already suffices to reproduce every row summary through row 5,000. Only for the optional floating-point magnitude samples does the historical `verify.cpp` assume that the input denominator is $2^{5000}$.
+
+## Earlier analytic enclosure and phase comparison
+
+```sh
+# Run from research/experiments after compiling verify.
+python3 certify_delta.py
+mkdir -p replay-analytic
+cp delta_interval.txt analyze.py replay-analytic/
+(cd replay-analytic && ../verify 5000 && python3 analyze.py)
+```
+
+The Python enclosure uses rational series and directed integer rounding. Its interval has width $2^{-5000}$. The first 5,000 rows contain 12,502,500 cells, with zero ambiguous signs. Row 1 is negative, 1,265 rows have one linear change, and 3,734 have two. The two independent enclosures produced identical row summaries. The optional comparison uses NumPy, SciPy and pandas. Across first-column indices 100 through 5,000, the leading phase misses index 275 and the first corrected phase has no observed mismatch. Lambert W evaluation in this comparison uses floating point.
