@@ -5,6 +5,13 @@ import GouldInterlace
 import GouldCertificate
 import GouldSharp
 import GouldSharpness
+import GouldContour
+import GouldAmplitude
+import GouldSaddleGeometry
+import GouldLocalModel
+import GouldPhaseDerivative
+import GouldScalarPeak
+import GouldWindowAssembly
 
 /-! Public statements for the printed Gould triangle and its integral parameter. -/
 

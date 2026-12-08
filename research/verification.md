@@ -25,6 +25,7 @@ The scalar residual in Lean is `Contour.rho`. Its values at orders 0 and 1 are $
 | `Amplitude.signed_mass_rate` | For either sign, the logarithmic growth of its positive-coefficient mass relative to the Bell EGF has the sharp constant $-2\pi^2$. |
 | `BellReference.dobinski`, `PointMass.central` | Dobiński's formula for the triangle's Bell numbers and an explicit lower bound at the positive Bell saddle. |
 | `CoefficientPeak.peak_rate`, `CoefficientPeak.index_limit` | The maximum individual weighted coefficient has the same rate as its sum, and its index is asymptotic to $r e^r$. |
+| `signed_scalar_peak_limsup`, `PeakLower.signed_window` | Exact $-2\pi^2$ limsup on each signed subsequence of the actual residuals divided by the actual Bell numbers. Every sufficiently late multiplicative interval contains an excursion of each sign as close to this rate as prescribed. |
 | `Saddle.gaussianLogRatio_limit`, `Saddle.gaussianPhase_deriv_limit` | At the first nonreal saddle, the Gaussian model has the sharp amplitude penalty and its explicit phase satisfies $(\log x)\Phi'(x)\to 2\pi$. |
 | `LocalModel.saddle_window` | An explicit finite-window integral bound controls the Taylor error for the actual saddle exponent. |
 
