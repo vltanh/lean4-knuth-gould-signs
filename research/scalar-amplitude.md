@@ -69,3 +69,25 @@ $$
 for all sufficiently large $r$. Indeed take $t=h/r$ for the upper tail and $t=-h/r$ for the lower tail. The two exponential Markov bounds have logarithms divided by $e^r$ tending to $e^h-1-h(1+\varepsilon)$ and $e^{-h}-1+h(1-\varepsilon)$. Each is negative for sufficiently small fixed $h>0$.
 
 The tail bound is $o(H_s(r)/G(r))$. Since $v_n/B_n\le1$, at least one $n$ with $|n-r e^r|\le\varepsilon r e^r$ satisfies $v_n/B_n\ge H_s(r)/(2G(r))$. The corresponding indices go to infinity, $\log n/r\to1$, and $n\ge(1-\varepsilon)r e^r$. Their normalized logarithms thus have upper limit at least $-2\pi^2/(1-\varepsilon)$. Let $\varepsilon\downarrow0$ to conclude.
+
+## 4. A coefficient proof suited to Lean
+
+There is also a deterministic way to find the indices in Section 3. Write $a_n=v_n/n!$ and let $P(r)=\max_n a_n r^n$. The maximum exists since the terms tend to zero. For $r>1$, put $u=r-r^{-2}$. Summing a geometric series gives
+$$
+   (1-u/r) H_s(u)\le P(r)\le H_s(r).
+$$
+It follows from Section 2 that $\frac{r}{e^r}(\log P(r)-(e^r-1))\to-2\pi^2$ as well. The loss $\log(1-u/r)=-3\log r$ and the radius shift $r-u=r^{-2}$ both vanish at this scale.
+
+Choose any maximizing index $j(r)$ at a positive radius where $P(r)>0$. For each fixed real $h$ the term at that same index gives
+$$
+   P(r)\exp(hj(r)/r)\le H_s(r\exp(h/r)).
+$$
+The logarithms of $P(r)$ and $H_s(r)$ are each asymptotic to $e^r$. Since $r\exp(h/r)-r\to h$, dividing the logarithmic comparison by $e^r$ gives an upper bound $(e^h-1)/h$ on the upper limit of $j(r)/(r e^r)$ for $h>0$. For $h<0$ it gives the corresponding lower bound on the lower limit. Taking $h\to0$ proves $j(r)\sim r e^r$. This locates large coefficients for both signs. The inequality $B_jr^j/j!\le G(r)$ then gives the lower bound on the scalar limsup directly at $j(r)$.
+
+For the other direction, a single Dobiński term gives a finite bound at $n=r e^r$, $r\ge1$:
+$$
+   \log(B_n r^n/n!)\ge e^r-1-3r-\log n-3 .
+$$
+Take $m=\lfloor e^r\rfloor$. The elementary estimate $\log(k!)\le(k+1)\log k-k+1$ holds for $k\ge1$ by induction and $(k+1)\log(1+1/k)\ge1$. Also $n\log(m/e^r)\ge-2r$, by $\log t\ge1-1/t$, $e^r-m<1$ and $m\ge e^r/2$. Apply the factorial estimate at $m$ and $n$ to $B_n\ge m^n/(e\,m!)$, using $m\log m\le n$ and $\log n=\log r+r$. The logarithmic loss is negligible compared with $e^r/r$. Combining this with the upper bound $v_nr^n/n!\le H_s(r)$ gives the upper half of the scalar theorem.
+
+The same localization implies that for fixed $\varepsilon>0$, each sufficiently late interval $[N,(1+\varepsilon)N]$ contains a large excursion of each sign. Choose $r e^r=(1+\varepsilon/2)N$ in the maximizing-index argument. This restriction on long runs follows from the amplitude calculation alone.

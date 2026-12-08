@@ -303,6 +303,29 @@ theorem saddleAt_equations : ∀ᶠ x : ℝ in atTop,
     add_pos_of_pos_of_nonneg (abscissa_pos h) (gap_spec h).1.1,
     (principal_equation h).trans he⟩
 
+theorem principalAt_top : Tendsto principalAt atTop atTop := by
+  have hp : Tendsto principal atTop atTop := by
+    apply tendsto_atTop_mono' atTop _ abscissa_top
+    filter_upwards [eventually_gt_atTop (0:ℝ)] with u hu
+    exact le_add_of_nonneg_right (gap_spec hu).1.1
+  exact hp.comp (parameter_top.comp Real.tendsto_log_atTop)
+
+theorem principalAt_mul_exp : ∀ᶠ x : ℝ in atTop, principalAt x * exp (principalAt x) = x := by
+  filter_upwards [saddleAt_equations,eventually_gt_atTop (0:ℝ)] with x hs hx
+  obtain ⟨_,hw,he⟩ := hs
+  have h := congrArg exp he
+  simpa [Real.exp_add,Real.exp_log hw,Real.exp_log hx,mul_comm] using h
+
+theorem log_div_principalAt : Tendsto (fun x => log x / principalAt x) atTop (𝓝 1) := by
+  have h := (tendsto_const_nhds (x := (1:ℝ))).add
+    (Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp principalAt_top)
+  rw [add_zero] at h
+  apply h.congr'
+  filter_upwards [saddleAt_equations] with x hs
+  obtain ⟨_,hw,he⟩ := hs
+  dsimp [Function.comp_def]
+  rw [←he,add_div,div_self hw.ne']
+
 /-- Sharp action penalty as the index itself tends to infinity. -/
 theorem index_action_penalty : Tendsto (fun x => (log x)^2 *
     ((action (upperAt x)).re - (action (principalAt x : ℂ)).re))
