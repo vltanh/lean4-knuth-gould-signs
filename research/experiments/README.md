@@ -31,6 +31,8 @@ cp delta_interval.txt analyze.py replay-analytic/
 
 The Python enclosure uses rational series and directed integer rounding. Its interval has width $2^{-5000}$. The first 5,000 rows contain 12,502,500 cells, with zero ambiguous signs. Row 1 is negative, 1,265 rows have one linear change, and 3,734 have two. The two independent enclosures produced identical row summaries. The optional comparison uses NumPy, SciPy and pandas. Across first-column indices 100 through 5,000, the leading phase misses index 275 and the first corrected phase has no observed mismatch. Lambert W evaluation in this comparison uses floating point.
 
+The standard-library command `python3 check_runs.py` compares the first column of the checked-in 10,000-row certificate with both phase formulas. Among indices 100 through 10,000, the leading formula misses only 275 and the corrected formula matches all 9,901 signs. The phase predictions use floating-point arithmetic. Counting directly from the certified signs, all 215 complete runs starting at or above 9,000 have length four (78 runs) or five (137 runs). At index 10,000, the asymptotic run length $\tfrac12\log n$ equals about 4.61.
+
 ## First row to attain the height bound
 
 Run `python3 first_three.py`. The script takes a rational enclosure from row 27 and uses exact fractions. It rules out three crossings of **any** horizontal level at the integral slope for all 8,568 ordered quadruples in rows 2–17, then certifies height 375 on row 18. For an alternating quadruple, every proposed low value must be less than every proposed high. A single interval pair in the reverse order rules that orientation out.

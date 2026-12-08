@@ -81,7 +81,6 @@ theorem signed_window {s ε b : ℝ} (hs : |s| = 1) (hε : 0 < ε) (hb : b < -(2
     apply (show Tendsto _ _ (𝓝 k) by simpa using ht).congr'
     filter_upwards [he, eventually_gt_atTop (0:ℕ)] with N hN hNp
     change width N * exp (width N) = k*(N:ℝ) at hN
-    change k*((signedIndex s (width N):ℝ)/(width N*exp (width N))) = _
     rw [hN]
     field_simp [hkp.ne']
   filter_upwards [ht.eventually_const_lt hk, ht.eventually_lt_const hk', hrt.eventually hw,
