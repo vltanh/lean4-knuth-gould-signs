@@ -31,7 +31,7 @@ $$
 F(z)=2\pi k i\,e^{e^z}+O(1+r)
 \quad (|z|=r,\; |\Im z-2\pi k|\le\pi).
 $$
-The bound here is uniform in $k$. The real-interval and vertical-segment bounds in [the signed-mass proof](scalar-amplitude.md) give it directly.
+The bound here is uniform in $k$. It follows from the real-interval and vertical-segment bounds. [Signed-mass proof, Section 1](scalar-amplitude.md)
 
 For a large integer $n$ use $x=n$ and $r=|s(n)|$. Since $F$ has real coefficients, Cauchy's formula gives
 $$
@@ -64,3 +64,63 @@ This uses $|\sin v|\ge(2/\pi)\operatorname{dist}(v,\pi\mathbb Z)$. On $[n-1,n+1]
 For all sufficiently large indices every undetermined sample lies within $1/4$ of a crossing. Such a neighborhood contains at most one integer. Consecutive crossings diverge in distance because $\Phi'\to0$. Between their neighborhoods there are definite samples, all with the prescribed sign. At each crossing the definite signs on its two sides are opposite. Inserting at most one sample of either sign or deleting it if it is zero produces exactly one change. This remains true if the neighborhood contains no integer. Thus $m_j=t_j+O(1)$ after a constant shift in labeling and $S(N)=\Phi(N)/\pi+O(1)$.
 
 The mean value theorem gives $t_{j+1}-t_j=\pi/\Phi'(\xi_j)$ for an intermediate $\xi_j$. Since $\Phi(2t_j)-\Phi(t_j)\to\infty$, eventually $\xi_j\in[t_j,2t_j]$ and $\log \xi_j\sim\log t_j$. This proves the run-length formula. Pairing consecutive opposite-sign runs now proves density $1/2$ for each sign. Adjacent run lengths have ratio tending to one, the final incomplete pair has length $O(\log N)$, and at most $O(N/\log N)$ samples through $N$ can be zero.
+
+## 4. Counting near-integer crossings by elementary differences
+
+Retaining the cubic term in the same integral improves its error from $O(\epsilon)$ to $O(\epsilon^2)=O(r/n)$ without computing a correction coefficient. Indeed $H^{(4)}=O(nr^3)$ on the fixed neighborhood, by differentiating $e^{re^{it}}$. The scaled exponent has a cubic term $c_n v^3$, $|c_n|=O(\epsilon)$, and a remainder $O(\epsilon^2|v|^4)$. On the logarithmic window the exponential of this perturbation is
+$$
+1+c_n v^3+O\bigl(\epsilon^2(|v|^4+|v|^6)\bigr).
+$$
+Integration of the odd term over the symmetric window gives zero, and the Gaussian bounds the remaining integral. The uncertainty radius in the index is therefore $O((\log n)^2/n)$.
+
+Extend the crossing index to a real variable by $t(j)=\Phi^{-1}(\pi j)$. From the saddle equation,
+$$
+\theta'(x)=\Im\frac{1}{x(1+s)}=-\frac{b}{x|1+s|^2}.
+$$
+Differentiation of $s/[x(1+s)^2]$ contributes $O(1/(x^2r))$, so $\Phi''(x)\sim-2\pi/(x\log^2 x)$. Inverting gives $t(j)\sim j\log j/2$ and
+$$
+t''(j)=-\frac{\pi^2\Phi''(t(j))}{\Phi'(t(j))^3}\sim\frac{1}{2j}.
+$$
+
+Mark those integers $j\in[J,2J]$ with $\operatorname{dist}(t(j),\mathbb Z)\le\eta$, taking $\eta=C\log J/J$ large enough to cover every undetermined sample. For $1\le k\le K=\lfloor J^{1/3}\rfloor$, put $D_k(v)=t(v+k)-t(v)$. Throughout $J\le v\le2J$, integration of $t''$ gives $ck/J\le D_k'(v)\le C'k/J$. The range of $D_k$ has length $O(k)$. If $j,j+k$ are both marked, then $D_k(j)$ lies within $2\eta$ of an integer. There are $O(k)$ possible integers, and for each one its preimage window has length $O(\eta J/k)$. This permits $O(k+\eta J)$ integer pairs at lag $k$.
+
+In the increasing list of marked indices, at most $1+J/K$ have no predecessor within $K$. Every other mark supplies a pair with lag at most $K$. Hence the number of marks is
+$$
+O(J/K+K^2+K\eta J)=O(J^{2/3}).
+$$
+Summing over dyadic blocks shows that through $N$ there are $O((N/\log N)^{2/3})$ undetermined integer samples. This bounds both the number of zeros and the number of disagreements between the residual sign and the explicit leading phase.
+
+## 5. Rows with exactly one linear change
+
+Write $Z_0(N)$ for the number of zero first-column residuals through $N$, and $L_1(N)$ for the number of rows with exactly one linear change after all zeros are deleted. Then
+$$
+L_1(N)=S(N)+Z_0(N)+O(1)
+      =\frac{\Phi(N)}{\pi}+O\big((N/\log N)^{2/3}\big)
+      \sim\frac{2N}{\log N}.
+$$
+
+To see the first equality, the all-row structure theorem gives one or two linear changes. When the two endpoints are nonzero, their signs determine the parity. A sign switch between adjacent nonzero first-column entries thus gives precisely one one-change row. If $\rho_n=0$ for large $n$, Section 3 gives $\rho_{n-1}\rho_{n+1}<0$. Row $n$ starts with $0,-\rho_{n-1}$ and ends with $\rho_{n-1}$. Row $n+1$ starts with $\rho_{n+1}$ and ends with $\rho_{n-1},0$. These identities follow from the triangle recurrence and right-endpoint rule. The remaining endpoints in each row have opposite signs. This switch through a zero accounts for two one-change rows. Only the initial segment and the last uncompleted switch can affect the bounded term.
+
+## 6. Distribution and size at individual indices
+
+The sequence $\Phi(n)$ is equidistributed modulo $2\pi$. On a complete period in the real index, from $t(2j)$ to $t(2j+2)$, the integer samples have phase mesh asymptotic to $2\pi/\log t(2j)$ uniformly across the period, by the mean value theorem and Section 1. This mesh tends to zero and the number of samples is asymptotic to $\log t(2j)$. For any continuous $2\pi$-periodic function, the unweighted sample average on the period therefore tends to its uniform integral average by Riemann sums. Summing over periods preserves the limit, since the last incomplete period has $O(\log N)$ samples. The estimate of Section 2 now gives the arcsine distribution for $\rho_n/(4\pi n!|T(n)|)$. Its limiting density on $(-1,1)$ is $1/(\pi\sqrt{1-y^2})$.
+
+A fixed enlargement of the exceptional windows in Section 4 gives a set $E$ with $\#(E\cap[1,N])=O((N/\log N)^{2/3})$ such that, as $n\to\infty$ outside $E$,
+$$
+\frac{(\log n)^2}{n}\log\frac{|\rho_n|}{B_n}\longrightarrow -2\pi^2.
+$$
+For the sine bound, take $E$ to contain the integers within $D(\log n)^2/n$ of a crossing, with $D$ fixed and sufficiently large. If the distance from $\Phi(n)$ to $\pi\mathbb Z$ is at most $M\log n/n$, then $\Phi'(x)\ge c/\log n$ on $[n-1,n+1]$ for large $n$. The intermediate value and mean value theorems place a crossing within $(M/c)(\log n)^2/n$. Choose $M$ with $2M/\pi$ larger than twice the error constant in the $O(r/n)$ approximation, allowing for $r\sim\log n$, and take $D\ge M/c$. Outside $E$ it follows that
+$$
+|\sin\Phi(n)|\ge (2/\pi)\operatorname{dist}(\Phi(n),\pi\mathbb Z)>
+(2M/\pi)\log n/n.
+$$
+Thus $|\rho_n|/(4\pi n!|T(n)|)$ lies between $c'\log n/n$ and $2$, and replacing the explicit amplitude by the residual costs only $O(\log n)$ in its logarithm. The pair count in Section 4 applies with the enlarged constant.
+
+For the amplitude itself, take $w>0$ with $we^w=n$. The central probability estimate $n^{-C}\le p_n(w)\le1$ gives $\log(B_n/n!)=n/w-n\log w+O(\log n)$. [Signed-mass proof, Section 3](scalar-amplitude.md)
+
+Put $d=w-a$ and $h=\log(r/a)=\tfrac12\log(1+b^2/a^2)$. Since $w+\log w=a+\log r$, monotonicity gives $d>0$ and $d+\log(1+d/a)=h$. Hence $h/(1+1/a)\le d\le h$ and $a^2d\to 2\pi^2$. Also $\log(r/w)=d$ and $a/r^2-1/w=(ad-b^2)/(r^2w)=O(r^{-3})$. With $r\sim a\sim\log n$, these identities yield
+$$
+\log\frac{4\pi n!|T(n)|}{B_n}
+=n\left(\frac{a}{r^2}-\frac1w-d\right)+O(\log n)
+=-(2\pi^2+o(1))\frac{n}{(\log n)^2}.
+$$

@@ -25,6 +25,17 @@ The exact results require no asymptotic threshold. The polynomial statement is u
 
 The integer replay certified all **50,005,000** cells through printed row 10,000. Row 11,000 supplied the rational enclosure of the integral used in that replay.
 
+## The original scalar residual
+
+Write $\rho_n=A_n-\delta B_n$. The first column asks how the **same sign persists across successive rows**. In the manuscript proof, if $m_j$ marks the first nonzero term of each successive run, then $m_{j+1}-m_j\sim \tfrac12\log m_j$. The number of changes through $N$ is asymptotic to $2N/\log N$, and each sign has density $1/2$. [Proof of the sign-run law](research/phase-spacing.md).
+
+The largest positive residuals and the deepest negative residuals have the same logarithmic size relative to $B_n$. For each sign $s\in\{-1,1\}$ the manuscript proves
+$$
+\limsup_{\substack{n\to\infty\\s\rho_n>0}}
+ \frac{(\log n)^2}{n}\log\frac{s\rho_n}{B_n}=-2\pi^2 .
+$$
+A translation by $2\pi i$ gives separate lower bounds for the two signs. A concentration bound for the Bell coefficients then locates large individual residuals. [Proof of the sharp two-sided peak rate](research/scalar-amplitude.md).
+
 ## Reading and reproducing the work
 
 - [Proofs and formalization map](research/exact-results.md)

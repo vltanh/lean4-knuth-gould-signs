@@ -1,6 +1,6 @@
 # Knuth's Gould-number sign problem
 
-> Earlier research manuscript. Its analytic theorems have manuscript proofs and await independent review. For the current exact results see [the project overview](../README.md). The programs used in Section 6 are in [experiments](experiments/).
+> Earlier research manuscript. Its analytic theorems have manuscript proofs and await independent review. For the exact row theorems see [the project overview](../README.md). The [shorter sign-run proof](phase-spacing.md) and the [separate proof for both signed peaks](scalar-amplitude.md) give independent routes to the main first-column conclusions. The programs used in Section 6 are in [experiments](experiments/).
 
 **Research draft, December 8, 2026.** This is a mathematical derivation with an independently reproducible finite check, not a refereed paper or a kernel-checked formalization. The all-row structural theorem is exact; the phase and amplitude estimates are asymptotic. No explicit analytic threshold is asserted. Priority beyond the cited sources has not been certified.
 
