@@ -52,6 +52,20 @@ $$
 $$
 The positive normalization makes the sign of the left side the actual residual sign, even close to a crossing.
 
+### A finite bound for the upper contour
+
+There is also a direct route to the precision needed for sign runs. For real $x$ sufficiently large, use the actual semicircle coefficient
+$$
+U(x)=\frac{-i r^{-x}}{4\pi^2}\int_0^\pi F(re^{it})e^{-ixt}\,dt,\qquad r=|s(x)|.
+$$
+Thus $\rho_n=-4\pi n!\,\Im U(n)$ exactly. Take the angular half-width $L=r/\sqrt{x}$. Bounding the two discarded arcs, integrating the cubic Taylor remainder, and extending the Gaussian integral to the full real line gives
+$$
+\left|\frac{U(x)}{T(x)}-1\right|\le
+(2\pi+2)(1+r+\pi)\sqrt{xr}\,e^{-r^2}
++160e\sqrt{r/x}+\sqrt{8\pi}\,e^{-r^3/8}.
+$$
+To see the three contributions, put $g(t)=\Re\exp(re^{it})$. At the stationary angle $\theta=\arg s$, $g(\theta)\ge e^{r-1}$. The ODE bounds $F$ polynomially in the principal strip. On the remaining discarded arcs its exponential contribution loses at least $r^2$ from $g(\theta)$, since $x\le r e^r$ and $L=r/\sqrt x$. In the central window, the Gaussian integral has modulus at least $1/\sqrt{xr}$, and local Taylor integration costs at most $160e\sqrt{r/x}$ relative to this lower bound. The two omitted Gaussian tails cost at most $\sqrt{8\pi}\exp(-xr L^2/8)$. Finally $r\sim\log x$, so multiplying the displayed error by $\log x$ still gives a quantity tending to zero. This proves the precision used in Section 3 without the higher-order expansion used later for the exceptional-set estimates.
+
 ## 3. One sign change per crossing
 
 Let $t_j$ solve $\Phi(t_j)=j\pi$ for large $j$. If the approximation fails to determine the sign at $n$, including the case $\rho_n=0$, then
