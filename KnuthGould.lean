@@ -10,6 +10,15 @@ import GouldSharpness
 
 namespace KnuthGould
 
+/-- Uniform approximation by all ratios in each printed row of width `n+2`. -/
+theorem eulerGompertz_uniform_error (n k : ℕ) (hk : k < n+2) :
+    |(gould n k : ℝ) / bell n k - Integral.delta| ≤ 1 / ((n : ℝ)+2) := by
+  let j := n+1-k
+  have hj : j ≤ n+1 := Nat.sub_le _ _
+  have he : n+1-j = k := by dsimp [j]; omega
+  rw [integral_eq_critical, ← he, gould, bell, rows_reflect 1 1 n j hj, rows_reflect 1 2 n j hj]
+  exact GouldThreshold.uniform_error n j hj
+
 /-- Every row from printed row 2 has both colors, with exactly one circular
 block of each color after ties are discarded. -/
 theorem eulerGompertz_row_signs (n : ℕ) :

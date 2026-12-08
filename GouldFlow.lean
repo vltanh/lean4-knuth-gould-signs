@@ -35,15 +35,15 @@ theorem jet_derivative {f : ℝ → ℝ} (hf : ∀ x, HasDerivAt f (slope f x) x
     have e := (Real.hasDerivAt_exp x).mul (hf x)
     have cj : j = 0 ∨ j = 1 := by omega
     rcases cj with rfl | rfl
-    · convert h using 1 <;> first | rfl | (ext y; simp [jet, slope]) | (simp [jet, slope, sum_range_succ]; ring)
-    · convert h.add e using 1 <;> first | rfl | (ext y; simp [jet, slope]) | (simp [jet, slope, sum_range_succ]; ring)
+    · convert h using 1 <;> first | rfl | (ext y; simp [jet, slope]) | (simp [jet, slope]; ring)
+    · convert h.add e using 1 <;> first | rfl | (simp [jet, slope, sum_range_succ]; ring)
   | succ n ih =>
     induction j with
     | zero =>
       have h := (Real.hasDerivAt_exp x).mul (ih (n+1) (by omega))
       simp_rw [show jet f (n+1) 0 = fun y => exp y * jet f n (n+1) y from funext (jet_right f n)]
       rw [jet_step, jet_right, jet_right]
-      convert h using 1 <;> ring
+      convert h using 1; ring
     | succ j ij =>
       have a := ij (by omega)
       have b := ih j (by omega)

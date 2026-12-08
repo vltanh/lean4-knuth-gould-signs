@@ -107,31 +107,38 @@ private theorem Crosses.four {w : Nat} {f : Nat → K} (h : Crosses w 3 f) :
     simp [StrictSide, e₃, e₂, e₁, he] at a b c d
     exact ⟨p 0,p 1,p 2,p 3,hab,hbc,hcd,last,a,b,c,d⟩
 
+/-- Pull an arbitrary number of strict crossings back through `h` differences.
+The starting columns in the resulting crossing certificate lie in their
+respective intervening gaps at each step. -/
+theorem pull_crossings {r : Nat → Nat → K} (tr : Triangle r)
+    (n h s : Nat) (p : Nat → K)
+    (H : Crosses (n+h+2) (h+s) (fun k => r (n+h) k - p k)) :
+    Crosses (n+2) s (fun k => r n k - ((rowDiff^[h] p) k)) := by
+  induction h generalizing p with
+  | zero => simpa using H
+  | succ h ih =>
+    rw [Function.iterate_succ_apply]
+    apply ih (rowDiff p)
+    have H' : Crosses (n+h+2+1) (h+s+1) (fun k => r (n+(h+1)) k - p k) := by
+      rw [show n+h+2+1 = n+(h+1)+2 by omega, show h+s+1 = (h+1)+s by omega]
+      exact H
+    apply H'.rowDiff.congrOn
+    intro i hi
+    have e := (tr (n+h)).2 i (by omega)
+    dsimp [rowDiff]
+    rw [show n+(h+1) = n+h+1 by omega, e]
+    ring
+
 /-- All sequences killed by `h` negative forward differences give a bound
 of `h + 2` crossings. Only differences on the relevant finite interval matter. -/
 theorem difference_crossing_bound {r : Nat → Nat → K} (tr : Triangle r)
     (n h : Nat) (p : Nat → K)
     (vanishes : ∀ k < n+2, (rowDiff^[h] p) k = 0) :
     ¬ Crosses (n+h+2) (h+3) (fun k => r (n+h) k - p k) := by
-  induction h generalizing p with
-  | zero =>
-    intro H
-    apply triangle_no_alternating_four tr n
-    apply Crosses.four
-    exact H.congrOn (fun i hi => by
-      have hz : p i = 0 := vanishes i hi
-      simp [hz])
-  | succ h ih =>
-    intro H
-    have v (i : Nat) (hi : i < n+2) : (rowDiff^[h] (rowDiff p)) i = 0 := by
-      simpa only [Function.iterate_succ_apply] using vanishes i hi
-    apply ih (rowDiff p) v
-    apply H.rowDiff.congrOn
-    intro i hi
-    have e := (tr (n+h)).2 i (by omega)
-    dsimp [rowDiff]
-    rw [show n+(h+1) = n+h+1 by omega, e]
-    ring
+  intro H
+  apply triangle_no_alternating_four tr n
+  apply Crosses.four
+  exact (pull_crossings tr n h 3 p H).congrOn (fun i hi => by rw [vanishes i hi, sub_zero])
 
 /-- Every horizontal level cuts a residual row at most three times. -/
 theorem horizontal_crossing_bound (t H : K) (n : Nat) :
@@ -140,7 +147,7 @@ theorem horizontal_crossing_bound (t H : K) (n : Nat) :
     (fun _ _ => sub_self H)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-private theorem rowDiff_cast_iter (h : Nat) (f : K → K) (i : Nat) :
+theorem rowDiff_cast_iter (h : Nat) (f : K → K) (i : Nat) :
     (rowDiff^[h] (fun k : Nat => f k)) i =
       (-1 : K)^h * ((fwdDiff (1:K))^[h] f) i := by
   induction h generalizing i with
@@ -191,10 +198,35 @@ theorem all_rows_polynomial_crossing_bound (t : K) (P : Polynomial K) (n : Nat) 
 /-- Three horizontal crossings already occur on printed row 4. -/
 theorem horizontal_sharp_rational :
     Crosses 4 3 (fun k => residual (8/13 : ℚ) 2 k - (-5/26)) := by
+  let t : ℚ := 8/13
+  have s := residual_triangle t 0
+  have u := residual_triangle t 1
+  have x₀ : residual t 0 0 = -3/13 := by norm_num [t, residual, gould, bell, rows]
+  have x₁ : residual t 0 1 = 5/13 := by norm_num [t, residual, gould, bell, rows]
+  have y₂ : residual t 1 2 = -3/13 := s.1.trans x₀
+  have y₁ : residual t 1 1 = 2/13 := by rw [s.2 1 (by decide), y₂, x₁]; norm_num
+  have y₀ : residual t 1 0 = -1/13 := by rw [s.2 0 (by decide), y₁, x₀]; norm_num
+  have z₃ : residual t 2 3 = -1/13 := u.1.trans y₀
+  have z₂ : residual t 2 2 = -4/13 := by rw [u.2 2 (by decide), z₃, y₂]; norm_num
+  have z₁ : residual t 2 1 = -2/13 := by rw [u.2 1 (by decide), z₂, y₁]; norm_num
+  have z₀ : residual t 2 0 = -3/13 := by rw [u.2 0 (by decide), z₁, y₀]; norm_num
+  change Crosses 4 3 (fun k => residual t 2 k - (-5/26))
   refine ⟨id, fun i => i % 2 == 1, ?_, ?_⟩
   · intro i hi
     have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
-    rcases cases with rfl | rfl | rfl | rfl <;> decide
+    rcases cases with rfl | rfl | rfl | rfl
+    · refine ⟨by decide, ?_⟩
+      change residual t 2 0 - (-5/26) < 0
+      rw [z₀]; norm_num
+    · refine ⟨by decide, ?_⟩
+      change 0 < residual t 2 1 - (-5/26)
+      rw [z₁]; norm_num
+    · refine ⟨by decide, ?_⟩
+      change residual t 2 2 - (-5/26) < 0
+      rw [z₂]; norm_num
+    · refine ⟨by decide, ?_⟩
+      change 0 < residual t 2 3 - (-5/26)
+      rw [z₃]; norm_num
   · intro i hi
     have cases : i = 0 ∨ i = 1 ∨ i = 2 := by omega
     rcases cases with rfl | rfl | rfl <;> decide

@@ -1,5 +1,6 @@
 import GouldInterlace
 import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Algebra.Polynomial.BigOperators
 
 /-! # A sharp polynomial crossing example in every degree
 
@@ -33,7 +34,7 @@ private theorem signal_step (d k : ℕ) (hk : k ≤ d+3) :
     signal (d+1) k - signal (d+1) (k+1) = signal d k := by
   have h0 : k ≠ d+1+3 := by omega
   have h1 : k+1 = d+1+3 ↔ k = d+3 := by omega
-  simp only [signal, amp, phase_next, if_neg h0, h1]
+  simp only [signal, amp, phase_next, ite_eq_right h0, h1]
   split <;> ring
 
 private def target (d k : ℕ) : ℚ := residual (5/8) (d+2) k - signal d k
@@ -73,7 +74,7 @@ private theorem newton_rep (d : ℕ) :
     refine ⟨fun _ => -5/16, ?_⟩
     intro k hk
     have h : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
-    rcases h with rfl | rfl | rfl | rfl <;> decide
+    rcases h with rfl | rfl | rfl | rfl <;> decide +kernel
   | succ d ih =>
     obtain ⟨c,hc⟩ := ih
     refine ⟨liftCoeff (target (d+1) 0) c, ?_⟩
@@ -108,9 +109,19 @@ private theorem signal_crosses (d : ℕ) : Crosses (d+4) (d+3) (signal d) := by
     have a : 0 < amp d + (if k = d+3 then (1/8:ℚ) else 0) := by
       split <;> linarith [amp_pos d]
     by_cases hp : k % 2 = 0
-    · simp [StrictSide, signal, phase, hp, a]
+    · have hsign : (k % 2 == 1) = false := by simp [hp]
+      change StrictSide (k % 2 == 1) (signal d k)
+      rw [hsign]
+      change phase k * _ < 0
+      rw [show phase k = -1 by simp [phase, hp]]
+      exact mul_neg_of_neg_of_pos (by norm_num) a
     · have hp' : k % 2 = 1 := by omega
-      simp [StrictSide, signal, phase, hp, hp', a]
+      have hsign : (k % 2 == 1) = true := by simp [hp']
+      change StrictSide (k % 2 == 1) (signal d k)
+      rw [hsign]
+      change 0 < phase k * _
+      rw [show phase k = 1 by simp [phase, hp]]
+      exact mul_pos (by norm_num) a
   · intro i _
     refine ⟨Nat.lt_succ_self _, ?_⟩
     by_cases h : i%2=0

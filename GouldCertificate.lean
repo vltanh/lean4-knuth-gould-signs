@@ -72,7 +72,7 @@ theorem numerators_correct (p q : Int) (hq : 0 < q) (n k : Nat) (hk : k < n+2) :
   | zero =>
       have hh : k = 0 ∨ k = 1 := by omega
       rcases hh with rfl | rfl <;> simp [numerators, residual, gould, bell, rows] <;>
-        field_simp <;> ring
+        field_simp
   | succ n ih =>
       have s := numerator_step p q n
       have r := residual_triangle ((p : ℝ)/q) n
@@ -82,13 +82,17 @@ theorem numerators_correct (p q : Int) (hq : 0 < q) (n k : Nat) (hk : k < n+2) :
         induction d with
         | zero =>
             simp only [Nat.sub_zero]
-            rw [s.1,r.1,ih 0 (by omega)]
+            have hs := s.1
+            dsimp only at hs
+            rw [hs, r.1, ih 0 (by omega)]
         | succ d id =>
             let j := n+2-(d+1)
             have hj : j < n+2 := by dsimp [j]; omega
             have hj' : j+1 = n+2-d := by dsimp [j]; omega
             change ((numerators p q (n+1))[j]?.getD 0 : ℝ) = _
-            rw [s.2 j hj, show residual ((p : ℝ)/q) (n+1) (n+2-(d+1)) = _ from r.2 j hj,
+            have hs := s.2 j hj
+            dsimp only at hs
+            rw [hs, show residual ((p : ℝ)/q) (n+1) (n+2-(d+1)) = _ from r.2 j hj,
               hj', id (by omega), ih j hj, mul_add]
       simpa [show n+2-(n+2-k) = k by omega] using aux (n+2-k) (by omega)
 
@@ -113,14 +117,14 @@ theorem rational_enclosure (n : Nat) (p q u v : Int) (hq : 0 < q) (hv : 0 < v)
   apply single_row_enclosure n
   · intro k hk
     have hkn : k < (numerators p q n).length := by simpa [numerators_length] using hk
-    have hval := hL _ (List.getElem_mem (l := numerators p q n) (i := k) hkn)
+    have hval := hL _ (List.getElem_mem (l := numerators p q n) (n := k) hkn)
     have hr := numerators_correct p q hq n k hk
     simp only [List.getElem?_eq_getElem hkn, Option.getD_some] at hr
     have hm : 0 < (q : ℝ) * residual ((p : ℝ)/q) n k := hr ▸ (by exact_mod_cast hval)
     exact pos_of_mul_pos_right hm (by exact_mod_cast hq.le)
   · intro k hk
     have hkn : k < (numerators u v n).length := by simpa [numerators_length] using hk
-    have hval := hU _ (List.getElem_mem (l := numerators u v n) (i := k) hkn)
+    have hval := hU _ (List.getElem_mem (l := numerators u v n) (n := k) hkn)
     have hr := numerators_correct u v hv n k hk
     simp only [List.getElem?_eq_getElem hkn, Option.getD_some] at hr
     have hm : (v : ℝ) * residual ((u : ℝ)/v) n k < 0 := hr ▸ (by exact_mod_cast hval)
