@@ -1,0 +1,11 @@
+# Questions that remain
+
+1. **Exact zeros.** Does any cell satisfy $A_{n,k}=\delta B_{n,k}$? Every such equality would make the Euler–Gompertz constant rational. The converse needs an additional argument since the triangle need not contain every rational. The shape theorem allows ties, including several cells at an arbitrary rational slope.
+2. **Integer phase crossings.** Can one determine the sign of every first-column residual by rounding an explicit expression? The earlier saddle draft gives exceptional sets and an implicit phase. A bound small compared with the grid spacing still leaves grid points that fall within the error interval.
+3. **Effective asymptotics.** Give explicit constants and a numerical starting row for each of the phase and amplitude estimates, or exhibit a counterexample to an estimate. Do the residual magnitudes tend to infinity along every index?
+4. **Best polynomial crossing bound.** The height bound of three is attained. Which positive degrees attain $d+3$, and what restrictions on the slope or coefficients lower the bound?
+5. **Contraction rates.** The rational row intervals are tiny in the experiments. Determine sharp upper and lower asymptotics of their diameter uniformly across all rows. The elementary $1/n$ bound is sufficient for uniqueness and uniform convergence.
+
+## Scope of the proofs
+
+The Lean development concerns the exact triangle, thresholds, and crossing theorems. The older complex saddle-point arguments are available in full in the [analytic draft](saddle-draft.md). Those phase, discrepancy, amplitude and asymptotic band estimates have not been translated into Lean. Independent review of those estimates and a broader search for priority remain open. The GMP experiments are reproducible finite calculations. Their large outputs have a different verification status from the small instances evaluated inside Lean.
