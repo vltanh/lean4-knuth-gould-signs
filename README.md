@@ -27,7 +27,13 @@ The integer replay certified all **50,005,000** cells through printed row 10,000
 
 ## The original scalar residual
 
-Write $\rho_n=A_n-\delta B_n$. The first column asks how the **same sign persists across successive rows**. In the manuscript proof, if $m_j$ marks the first nonzero term of each successive run, then $m_{j+1}-m_j\sim \tfrac12\log m_j$. The number of changes through $N$ is asymptotic to $2N/\log N$, and each sign has density $1/2$. [Proof of the sign-run law](research/phase-spacing.md). In the finite certificate, the 215 complete runs starting between rows 9,000 and 10,000 have length four or five. For comparison, $\tfrac12\log(10{,}000)\approx4.61$.
+Write $\rho_n=A_n-\delta B_n$. Let $m_j$ mark the first nonzero term of the new sign at the $j$th change, skipping any zeros. Lean proves the successive run length and the number $S(N)$ of changes strictly before $N$ satisfy
+$$
+m_{j+1}-m_j\sim\tfrac12\log m_j,\qquad S(N)\sim\frac{2N}{\log N}.
+$$
+More precisely, $S(N)=\Phi(N)/\pi+O(1)$ for the explicit saddle phase. The manuscript also derives natural density $1/2$ for each sign. [Sign-run proof](research/phase-spacing.md) · [Lean declarations and verification](research/verification.md).
+
+In the certified table, all 215 complete runs starting at or above row 9,000 have length four or five, close to $\tfrac12\log(10{,}000)\approx4.61$. At index 275 the leading formula predicts a positive residual and the actual residual is negative. From 100 to 10,000 this is its only mismatch. The first corrected formula gives all 9,901 signs correctly, with every comparison certified by intervals. [Reproducible certificates](research/experiments/README.md).
 
 Lean verifies that the largest positive residuals and the deepest negative residuals have the same logarithmic size relative to $B_n$. For each sign $s\in\{-1,1\}$,
 $$
@@ -44,7 +50,7 @@ More strongly, for every $\varepsilon>0$ and $b<-2\pi^2$, every sufficiently lat
 - [Lean verification and axiom audit](research/verification.md)
 - [Open questions and proof status](research/questions.md)
 
-The Lean package pins the compiler and mathlib in `lean-toolchain` and `lake-manifest.json`. From the root, run `lake exe cache get` followed by `lake build`. `KnuthGould.lean` imports the project. Paper row $n$ is Lean row $n-2$ in the public `KnuthGould` namespace.
+The Lean package pins the compiler and mathlib in `lean-toolchain` and `lake-manifest.json`. From the root, run `lake exe cache get`, `lake build`, and `lake build GouldScalarRuns`. Import `KnuthGould` for the row and peak theorems and `GouldScalarRuns` for first-column spacing and counts. Paper row $n$ is Lean row $n-2$ in the public `KnuthGould` namespace.
 
 ## Sources
 

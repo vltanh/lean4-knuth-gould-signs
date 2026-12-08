@@ -5,7 +5,7 @@ $$
 m_{j+1}-m_j\sim\tfrac12\log m_j,\qquad
 S(N)\sim\frac{2N}{\log N}.
 $$
-Both signs have natural density $1/2$. The argument below uses only the leading saddle approximation at integer indices. It is a mathematical proof in the research manuscript.
+Both signs have natural density $1/2$. The argument below uses only the leading saddle approximation at integer indices. Lean verifies the run and count theorems through the finite contour bound below. The density, refined exceptional-set estimates, and arcsine law are manuscript proofs.
 
 ## 1. The explicit comparison phase
 
