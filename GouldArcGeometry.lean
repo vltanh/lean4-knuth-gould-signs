@@ -39,8 +39,8 @@ theorem arc_data : ∀ᶠ x : ℝ in atTop,
     linarith [hm.2,hd.2.2.1,Real.two_le_pi]
   · have hh := congrArg norm he
     rw [norm_mul,Complex.norm_exp,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hx] at hh
-    rw [← hh]
-    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (Complex.re_le_norm _)) (norm_nonneg _)
+    exact hh.symm.le.trans (mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.mpr (Complex.re_le_norm (upperAt x))) (norm_nonneg (upperAt x)))
 
 end
 end KnuthGould.SaddleWindow

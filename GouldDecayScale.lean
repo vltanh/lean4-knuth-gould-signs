@@ -53,7 +53,7 @@ theorem gap_lower {r x : ℝ} (hr : 1000 ≤ r) (hx : 0 < x) (hxr : x ≤ r*exp 
       (one_le_div (by positivity)).2 hh
     calc
       _ ≤ r^2*(r^2*exp r/(2*π*exp 1*x)) := le_mul_of_one_le_right (sq_nonneg _) hp1
-      _ = _ := by rw [Real.exp_sub,div_pow,Real.sq_sqrt hx.le]; field_simp; ring
+      _ = _ := by rw [Real.exp_sub,div_pow,Real.sq_sqrt hx.le]; field_simp
   constructor
   · nlinarith only [cubic_bound hr, sq_nonneg r]
   · have h := Real.pow_div_factorial_le_exp r hrp.le 4
@@ -63,6 +63,7 @@ theorem gap_lower {r x : ℝ} (hr : 1000 ≤ r) (hx : 0 < x) (hxr : x ≤ r*exp 
       have hmul := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ 4*r^3)
       nlinarith only [h,hmul,mul_nonneg (pow_nonneg hrp.le 3) (show 0 ≤ r-384 by linarith)]
     have hπ₀ : 1 ≤ π^2 := one_le_pow₀ (by linarith [Real.two_le_pi]) 
+    rw [← mul_div_assoc]
     apply (le_div_iff₀ (by positivity)).2
     nlinarith only [hh,mul_le_mul_of_nonneg_left hπ₀ (exp_pos (r-1)).le]
 
@@ -108,7 +109,6 @@ private theorem rhs_le {x r : ℝ} (hr : 1000 ≤ r) (hx : 1 ≤ x) (hxr : x ≤
       calc
         _ ≤ (2*r)*10*(2*r)*(r*exp r) := by
           gcongr
-          · exact hlog
           · linarith [Real.pi_le_four]
           · linarith [Real.pi_le_four]
         _ = _ := by ring
@@ -149,7 +149,7 @@ theorem rhs_rate {r : ℝ → ℝ} (ht : Tendsto r atTop atTop)
     dsimp [rhs]
     positivity [Real.log_nonneg hxp]
   · filter_upwards [eventually_ge_atTop (1:ℝ),ht.eventually_ge_atTop 1000,hx] with x hxp hr hxr
-    exact rhs_le hr hxp hxr
+    simpa using rhs_le hr hxp hxr
 
 end
 end KnuthGould.DecayScale

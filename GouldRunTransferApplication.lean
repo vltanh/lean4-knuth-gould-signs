@@ -1,5 +1,5 @@
 import GouldPhaseTransfer
-import GouldSignCount
+import GouldRunTransfer
 
 /-! The sign-transfer theorems here take a relative error estimate for
 the actual Gould upper-semicircle coefficient at integer indices as input. -/
