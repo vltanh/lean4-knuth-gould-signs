@@ -28,6 +28,8 @@ The scalar residual in Lean is `Contour.rho`. Its values at orders 0 and 1 are $
 | `signed_scalar_peak_limsup`, `PeakLower.signed_window` | Exact $-2\pi^2$ limsup on each signed subsequence of the actual residuals divided by the actual Bell numbers. Every sufficiently late multiplicative interval contains an excursion of each sign as close to this rate as prescribed. |
 | `Saddle.gaussianLogRatio_limit`, `Saddle.gaussianPhase_deriv_limit` | At the first nonreal saddle, the Gaussian model has the sharp amplitude penalty and its explicit phase satisfies $(\log x)\Phi'(x)\to 2\pi$. |
 | `LocalModel.saddle_window` | An explicit finite-window integral bound controls the Taylor error for the actual saddle exponent. |
+| `ArcLoss.off_window`, `SaddleWindow.admissible` | The bounds cover the entire discarded part of the upper semicircle. The explicit window around the first complex saddle meets the hypotheses of the local expansion. |
+| `GaussianTail.integrated_saddle`, `GaussianTail.factor_arg` | Both Gaussian tails and the nonlinear central error are controlled together. The complex square root has the phase used in the sign calculation. |
 
 The [amplitude manuscript](scalar-amplitude.md) explains the transfer between radii and integer coefficients. The [phase manuscript](phase-spacing.md) explains how an integer saddle estimate implies the observed spacing, including at a possible exact zero.
 

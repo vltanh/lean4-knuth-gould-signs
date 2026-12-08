@@ -23,7 +23,7 @@ theorem sine_error (n : ℕ) {r : ℝ} (hr : 0 < r) {T : ℂ} (hT : T ≠ 0) :
       have heq : (-4*Real.pi*n.factorial*z.im)/(4*Real.pi*n.factorial*‖T‖) -
           -(T.im/‖T‖) = -((z-T).im/‖T‖) := by
         rw [Complex.sub_im]
-        field_simp [ht.ne',hf.ne',Real.pi_ne_zero] <;> ring
+        field_simp [ht.ne',hf.ne',Real.pi_ne_zero]; ring
       rw [heq,abs_neg,abs_div,abs_of_pos ht]
     _ ≤ ‖z-T‖ / ‖T‖ := div_le_div_of_nonneg_right (Complex.abs_im_le_norm _) ht.le
     _ = _ := by rw [← norm_div, sub_div, div_self hT]
@@ -41,7 +41,8 @@ theorem sign_of_sine_margin (n : ℕ) {r : ℝ} (hr : 0 < r) {T : ℂ} (hT : T �
     exact mul_pos ((div_pos_iff_of_pos_right hden).1 hy) ((norm_nonneg _).trans_lt hgap)
   · rw [abs_of_neg hn] at hgap
     have hy : rho n / (4*Real.pi*n.factorial*‖T‖) < 0 := by linarith [(abs_le.mp he).2]
-    exact mul_pos_of_neg_of_neg ((div_neg_iff_of_pos_right hden).1 hy) hn
+    have hneg : rho n < 0 := lt_of_not_ge (fun h => (not_lt_of_ge (div_nonneg h hden.le)) hy)
+    exact mul_pos_of_neg_of_neg hneg hn
 
 end
 end KnuthGould.Contour

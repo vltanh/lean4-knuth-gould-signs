@@ -61,11 +61,12 @@ def factor (s : ℂ) (n : ℝ) : ℂ := Complex.sqrt ((2*π)/(n*(1+s)))
 theorem integral_eq_factor {n : ℝ} {s : ℂ} (hn : 0 < n) (hs : 0 < 1+s.re) :
     (∫ u : ℝ, Complex.exp (-(n*(1+s)/2) * (u:ℂ)^2)) = factor s n := by
   have hb : 0 < (((n:ℂ)*(1+s)/2):ℂ).re := by
-    simp [Complex.mul_re, Complex.mul_im]; positivity
+    simp [Complex.mul_re]; positivity
   rw [integral_gaussian_complex hb]
   unfold factor Complex.sqrt
   congr 1
-  · ring
+  · rw [div_div_eq_mul_div]
+    ring
   · simp
 
 /-- The magnitude of the whole-line factor uses the ordinary positive real
@@ -76,7 +77,7 @@ theorem factor_norm (s : ℂ) {n : ℝ} (hn : 0 < n) :
   rw [← show (((1/2 : ℝ) : ℂ)) = (2 : ℂ)⁻¹ by norm_num, Complex.norm_cpow_real,
     ← Real.sqrt_eq_rpow]
   congr 1
-  simp [norm_div, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hn, abs_of_pos pi_pos]
+  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hn, abs_of_pos pi_pos]
 
 /-- A positive lower bound for the Gaussian magnitude on the same scale as
 the local error estimates. -/
@@ -104,7 +105,7 @@ theorem factor_lower {s : ℂ} {n : ℝ} (hn : 0 < n) (hr : 1 ≤ ‖s‖)
 
 private theorem sqrt_arg {z : ℂ} (hz : z ≠ 0) : z.sqrt.arg = z.arg/2 := by
   rw [sqrt_eq_exp hz]
-  have him : (Complex.log z / 2).im = z.arg/2 := by simp
+  have him : (Complex.log z / 2).im = z.arg/2 := by simp [Complex.log_im]
   have hl := z.neg_pi_lt_arg
   have hr := z.arg_le_pi
   have hlog := Complex.log_exp (x := Complex.log z / 2) (by rw [him]; linarith [pi_pos])
@@ -117,6 +118,7 @@ theorem factor_arg {s : ℂ} {n : ℝ} (hn : 0 < n) (hs : 0 < 1+s.re) :
   have hpos : 0 < (2*π/n) := by positivity
   have he : ((2*π)/(n*(1+s)) : ℂ) = ((2*π/n : ℝ) : ℂ)*(1+s)⁻¹ := by
     push_cast
+    simp only [div_eq_mul_inv, mul_inv_rev]
     ring
   have hq : (1+s : ℂ) ≠ 0 := by
     intro h
@@ -130,7 +132,8 @@ theorem factor_arg {s : ℂ} {n : ℝ} (hn : 0 < n) (hs : 0 < 1+s.re) :
     linarith [pi_pos]
   unfold factor
   rw [he, sqrt_arg (mul_ne_zero (Complex.ofReal_ne_zero.mpr hpos.ne') (inv_ne_zero hq)),
-    Complex.arg_real_mul _ hpos, Complex.arg_inv, if_neg hne]
+    Complex.arg_real_mul _ hpos, Complex.arg_inv]
+  simp [hne]
 
 /-- Polar form of the product with a saddle action. For
 `w = n (s⁻¹ − log s)` the angle here is the negative unwrapped model phase. -/
@@ -158,10 +161,14 @@ theorem normalized_tails {s : ℂ} {n L : ℝ} (hn : 0 < n) (hr : 0 < ‖s‖)
     ‖(∫ u in -L..L, Complex.exp (-(n*(1+s)/2) * (u:ℂ)^2)) - factor s n‖ /
       (1/√(n*‖s‖)) ≤ √(8*π) * Real.exp (-n*‖s‖*L^2/8) := by
   have hb : n*‖s‖/4 ≤ (((n:ℂ)*(1+s)/2):ℂ).re := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
     nlinarith [mul_le_mul_of_nonneg_left hq hn.le]
   have h := tails (a := n*‖s‖/4) (by positivity) hb hL
-  have hfactor : Complex.sqrt ((π : ℂ)/(n*(1+s)/2)) = factor s n := by unfold factor; congr 1; ring
+  have hfactor : Complex.sqrt ((π : ℂ)/(n*(1+s)/2)) = factor s n := by
+    unfold factor
+    congr 1
+    rw [div_div_eq_mul_div]
+    ring
   rw [hfactor] at h
   rw [div_div_eq_mul_div, div_one]
   refine (mul_le_mul_of_nonneg_right h (Real.sqrt_nonneg _)).trans_eq ?_
