@@ -1,6 +1,6 @@
 # Verification
 
-Lean 4.35.0-rc2 accepted the project’s public theorems. The successful axiom audit of the following nine declarations reported only Lean’s `propext`, `Classical.choice`, and `Quot.sound`. None uses a project-specific axiom, an admitted proof, or native evaluation as a proof oracle.
+The root `lake build` completed successfully on Lean 4.35.0-rc2 with the pinned mathlib revision. The remaining diagnostics were style lints about unused section variables and tactic syntax. The successful axiom audit of the following nine declarations reported only Lean’s `propext`, `Classical.choice`, and `Quot.sound`. None uses a project-specific axiom, an admitted proof, or native evaluation as a proof oracle.
 
 | Declaration | What it checks |
 | --- | --- |
