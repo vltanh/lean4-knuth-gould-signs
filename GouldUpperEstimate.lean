@@ -42,14 +42,15 @@ theorem centered_bound {F : ℂ → ℂ} (hf : ∀ z, HasDerivAt F (1+Complex.ex
     change g ‖s‖ s.arg = _
     rw [g_eq,h]
   have hcn : ‖center s‖ = 2*π*exp G := by
-    rw [HG]; simp [center,norm_mul,Complex.norm_exp,abs_of_pos Real.pi_pos]
+    rw [HG]; simp [ArcIntegral.center,Complex.norm_exp,abs_of_pos Real.pi_pos]
   have hc : 0 < ‖center s‖ := by rw [hcn]; positivity
   have hab := bounds hrp.le hG hD hcn
   have bound : ∀ u : ℝ, u+s.arg ∈ Icc 0 π → L ≤ |u| → ‖F (LocalModel.orbit s u)‖ ≤ M := by
     intro u hu hu'
     rw [←orbit_shift]
     apply off_window hf hpos (by change 200≤r; linarith [hr]) harg hstat hu hL
-    simpa using hu'
+    change L ≤ |u+s.arg-s.arg|
+    simpa only [add_sub_cancel_right] using hu'
   have hL' : L ≤ 1 := by
     have h := mul_le_mul_of_nonneg_right hr₁ hL
     linarith
@@ -58,7 +59,7 @@ theorem centered_bound {F : ℂ → ℂ} (hf : ∀ z, HasDerivAt F (1+Complex.ex
   have hlocal := integrated_saddle he hx hr₁ hL hw hq hsmall
   have hp : x*r*L^2 = r^3 := by
     change x*r*(r/√x)^2 = _
-    rw [div_pow, Real.sq_sqrt hx.le]; field_simp; ring
+    rw [div_pow, Real.sq_sqrt hx.le]; field_simp
   have hp' : -x*r*L^2/8 = -(r^3)/8 := by linarith only [hp]
   change ‖(∫ u in -L..L,localExp s x u)-factor s x‖ / (1/√(x*r)) ≤
     160*exp 1*√(r/x)+√(8*π)*exp (-x*r*L^2/8) at hlocal
@@ -72,7 +73,7 @@ theorem centered_bound {F : ℂ → ℂ} (hf : ∀ z, HasDerivAt F (1+Complex.ex
       (by rw [abs_of_nonneg (hL.trans hu.1)]; exact hu.1)) le_rfl
   have hF : ‖(∫ u in -s.arg..π-s.arg, actual F s x u)-center s*factor s x‖ ≤
       M*(π-2*L)+(1+r+π)*(2*L)+‖center s‖*‖(∫ u in -L..L,localExp s x u)-factor s x‖ := by
-    convert hfull using 1 <;> dsimp [r,s,radius] <;> ring
+    convert hfull using 1; dsimp [r,s,radius]; ring
   have hh' := normalize hr₁ hc ht hfactor hL hL' hM hE hab.1 hab.2 hF hA
   dsimp only
   change _ ≤ (2*π+2)*(1+r+π)*√(x*r)*exp (-(r^2)) + 160*exp 1*√(r/x) + √(8*π)*exp (-(r^3)/8)

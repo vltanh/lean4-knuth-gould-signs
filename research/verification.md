@@ -30,6 +30,8 @@ The scalar residual in Lean is `Contour.rho`. Its values at orders 0 and 1 are $
 | `LocalModel.saddle_window` | An explicit finite-window integral bound controls the Taylor error for the actual saddle exponent. |
 | `ArcLoss.off_window`, `SaddleWindow.admissible` | The bounds cover the entire discarded part of the upper semicircle. The explicit window around the first complex saddle meets the hypotheses of the local expansion. |
 | `GaussianTail.integrated_saddle`, `GaussianTail.factor_arg` | Both Gaussian tails and the nonlinear central error are controlled together. The complex square root has the phase used in the sign calculation. |
+| `UpperEstimate.centered_bound`, `DecayScale.rhs_rate` | The entire upper semicircle has an explicit relative error from the leading Gaussian. That error times $\log x$ tends to zero. |
+| `Saddle.change_iff_crossing_mark`, `Saddle.has_half_log_runs`, `Saddle.changeCount_limit` | A normalized sine approximation with error $o(1/\log n)$ yields all successive changes, half-logarithmic run lengths, and the count asymptotic. |
 
 The [amplitude manuscript](scalar-amplitude.md) explains the transfer between radii and integer coefficients. The [phase manuscript](phase-spacing.md) explains how an integer saddle estimate implies the observed spacing, including at a possible exact zero.
 

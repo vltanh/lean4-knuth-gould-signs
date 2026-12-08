@@ -1,6 +1,7 @@
 import GouldRelocation
 import GouldGaussianTail
 import GouldRunTransfer
+import GouldSaddleWindow
 
 /-! Identification of the Gaussian obtained from the centered upper contour with
 the nonzero complex model used by the integer sign-transfer theorem. -/
@@ -9,14 +10,6 @@ namespace KnuthGould.ModelIdentity
 open Filter Complex Saddle Relocation ArcIntegral GaussianTail
 open scoped Topology
 noncomputable section
-
-theorem upperAt_mul_exp : ∀ᶠ x : ℝ in atTop, upperAt x * Complex.exp (upperAt x) = x := by
-  filter_upwards [saddleAt_equations,eventually_gt_atTop (0:ℝ)] with x hx hp
-  have h := congrArg Complex.exp hx.1
-  rw [Complex.exp_add,Complex.exp_log (upperAt_ne_zero x),Complex.exp_add,
-    ← Complex.ofReal_exp,Real.exp_log hp] at h
-  push_cast at h
-  simpa [Complex.exp_two_pi_mul_I,mul_comm] using h
 
 private theorem orbit_action {s : ℂ} {x : ℝ} (hs : s ≠ 0)
     (he : s * Complex.exp s = x) :
@@ -51,7 +44,7 @@ private theorem real_amplitude {x u E : ℝ} (hx : 0<x) (hu : 0<u) :
   have h₀ : 0 < 2*Real.pi*x*u := by positivity
   have h₁ : Real.sqrt ((2*Real.pi)/(x*u)) * Real.sqrt (2*Real.pi*x*u) = 2*Real.pi := by
     rw [← Real.sqrt_mul (by positivity)]
-    rw [show 2*Real.pi/(x*u)*(2*Real.pi*x*u) = (2*Real.pi)^2 by field_simp; ring]
+    rw [show 2*Real.pi/(x*u)*(2*Real.pi*x*u) = (2*Real.pi)^2 by field_simp]
     exact Real.sqrt_sq hp.le
   field_simp [hp.ne',(Real.sqrt_pos.2 h₀).ne']
   linear_combination E*h₁
@@ -60,7 +53,7 @@ private theorem real_amplitude {x u E : ℝ} (hx : 0<x) (hu : 0<u) :
 the same unwrapped Gaussian model as the one used for the residual signs. -/
 theorem gaussian_factor_eq_term : ∀ᶠ x : ℝ in atTop,
     prefactor (upperAt x) x * center (upperAt x) * factor (upperAt x) x = gaussianTerm x := by
-  filter_upwards [upperAt_mul_exp,eventually_gt_atTop (0:ℝ),
+  filter_upwards [SaddleWindow.saddle_eq,eventually_gt_atTop (0:ℝ),
     Real.tendsto_log_atTop.eventually_ge_atTop (logIndex 1)] with x he hx hv
   let s := upperAt x
   let w := (x:ℂ)*action s
