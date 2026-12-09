@@ -1,5 +1,6 @@
-"""Certify signs of both saddle formulas on rows 100–10000 with GNU MPFI."""
+"""Compare both saddle signs with certified signs in the printed first column."""
 
+import argparse
 import csv
 import ctypes as C
 import math
@@ -43,9 +44,9 @@ is_pos = C.CFUNCTYPE(C.c_int, pointer).in_dll(mpfi, "mpfi_is_pos")
 
 
 class Interval:
-    def __init__(self, lower=None, upper=None):
+    def __init__(self, lower=None, upper=None, *, precision=128):
         self.value = MPFI()
-        init(self.value, 128)
+        init(self.value, precision)
         if lower is not None:
             enclose(self.value, lower, lower if upper is None else upper)
 
@@ -82,39 +83,40 @@ pi = Interval()
 constant_pi(pi.value)
 
 
-def saddle_data(u):
-    angle = atan(1 / u)
+def saddle_data(angle):
     height = 2 * pi - angle
-    return u * height, height, angle
+    return height * cos(angle) / sin(angle), height, angle
 
 
-def residual(u, n):
-    a, b, _ = saddle_data(u)
-    return a + log(a * a + b * b) / 2 - log(n)
+def residual(angle, n):
+    abscissa, height, _ = saddle_data(angle)
+    return abscissa + log(height / sin(angle)) - log(n)
 
 
 def certified_saddle(n):
-    # Binary64 only proposes dyadic endpoints. The two MPFI checks prove them.
-    lo, hi = 0.25, 2.0
-    for _ in range(45):
-        u = (lo + hi) / 2
-        b = 2 * math.pi - math.atan(1 / u)
-        if u * b + math.log(b * math.hypot(1, u)) < math.log(n):
-            lo = u
+    # Binary64 proposes dyadic endpoints. The MPFI checks below certify them.
+    lo, hi = 0.0, math.pi
+    for _ in range(47):
+        angle = (lo + hi) / 2
+        height = 2 * math.pi - angle
+        if height / math.tan(angle) + math.log(height / math.sin(angle)) > math.log(n):
+            lo = angle
         else:
-            hi = u
-    left, right = lo - 2**-40, hi + 2**-40
-    if not 0 < left < right:
+            hi = angle
+    left, right = lo - 2**-41, hi + 2**-41
+    if not 0 < left < right or (pi - right).sign() != 1:
         raise ArithmeticError(f"Invalid proposed bracket at row {n}")
-    if residual(Interval(left), n).sign() != -1 or residual(Interval(right), n).sign() != 1:
+    if residual(Interval(left), n).sign() != 1 or residual(Interval(right), n).sign() != -1:
         raise ArithmeticError(f"Saddle bracket failed at row {n}")
-    # b, u*b and b*sqrt(1+u*u) strictly increase for u>0.
+    # The log-index derivative is strictly negative on (0, pi), including at Re(s)=0.
     return saddle_data(Interval(left, right))
 
 
 def predicted_signs(n):
     a, b, angle = certified_saddle(n)
-    phase = n * b / (a * a + b * b) + n * angle + atan(b / (1 + a)) / 2
+    # Since b > 0, this expression for arg(1+s) covers both quadrants.
+    arg_one_plus_s = pi / 2 - atan((1 + a) / b)
+    phase = n * b / (a * a + b * b) + n * angle + arg_one_plus_s / 2
     sine = sin(phase)
     # With s=a+ib and t=1/(1+s)=c+id, -24*C(s)=2*s+3+t-7*t^2+5*t^3.
     denom = (1 + a) * (1 + a) + b * b
@@ -126,23 +128,40 @@ def predicted_signs(n):
     return sine.sign(), corrected.sign()
 
 
-def main():
-    misses = [[], []]
-    path = Path(__file__).with_name("row_signs_10000.csv")
-    with path.open(newline="") as stream:
+def printed_column(signs_file):
+    if signs_file is not None:
+        signs = signs_file.read_text().splitlines()
+        if not signs or any(s not in ("+", "-") for s in signs):
+            raise ValueError("Expected one certified + or - per row")
+        return [1 if s == "+" else -1 for s in signs]
+    with Path(__file__).with_name("row_signs_10000.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     if [int(row["n"]) for row in rows] != list(range(1, 10001)):
         raise ValueError("The certificate must contain exactly rows 1–10000 in order")
-    for row in rows[99:]:
-        n, sign = int(row["n"]), int(row["first"])
-        if sign not in (-1, 1) or int(row["ambiguous"]) != 0:
-            raise ValueError(f"Invalid certified row {n}")
-        for errors, prediction in zip(misses, predicted_signs(n)):
-            if prediction != sign:
-                errors.append(n)
-    print("9901 saddle brackets and 19802 strict phase signs certified.")
-    print("Leading phase mismatches:", misses[0])
-    print("Corrected phase mismatches:", misses[1])
+    if any(int(row["first"]) not in (-1, 1) or int(row["ambiguous"]) for row in rows):
+        raise ValueError("An input row has an uncertified sign")
+    return [int(row["first"]) for row in rows]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--column", type=Path, help="output of a successful certify_column run")
+    args = parser.parse_args()
+    signs = printed_column(args.column)
+    printed_misses = [[], []]
+    scalar_misses = [[], []]
+    for n, printed in enumerate(signs, start=1):
+        # A_1=1 for the sequence; the initial printed row is (-delta).
+        scalar = 1 if n == 1 else printed
+        for j, prediction in enumerate(predicted_signs(n)):
+            if prediction != printed:
+                printed_misses[j].append(n)
+            if prediction != scalar:
+                scalar_misses[j].append(n)
+    print(f"{len(signs)} saddle brackets and {2*len(signs)} strict phase signs certified.")
+    for convention, misses in (("Printed", printed_misses), ("Scalar", scalar_misses)):
+        print(f"{convention} leading mismatches:", misses[0])
+        print(f"{convention} corrected mismatches:", misses[1])
 
 
 if __name__ == "__main__":

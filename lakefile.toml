@@ -9,13 +9,13 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "KnuthGould"
-globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixed", "GouldPositive", "GouldGrowth", "GouldFlow", "GouldIntegral", "GouldIdentification", "GouldExactCycles", "GouldClassical", "GouldCertificate", "GouldSharp", "GouldSharpness", "GouldEntire", "GouldContour", "GouldLocalization", "GouldSaddleGeometry", "GouldSignedMass", "GouldMassScale", "GouldMassRate", "GouldAmplitude", "GouldGaussian", "GouldLocalModel", "GouldPhaseDerivative", "GouldPoissonMoment", "GouldPointMass", "GouldBellReference", "GouldCoefficientPeak", "GouldPeakUpper", "GouldPeakLower", "GouldScalarPeak", "GouldWindowAssembly"]
+globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixed", "GouldPositive", "GouldGrowth", "GouldFlow", "GouldIntegral", "GouldIdentification", "GouldExactCycles", "GouldClassical", "GouldCertificate", "GouldRatioResidues", "GouldSharp", "GouldSharpness", "GouldEntire", "GouldContour", "GouldLocalization", "GouldSaddleGeometry", "GouldSignedMass", "GouldMassScale", "GouldMassRate", "GouldAmplitude", "GouldGaussian", "GouldLocalModel", "GouldPhaseDerivative", "GouldPoissonMoment", "GouldPointMass", "GouldBellReference", "GouldCoefficientPeak", "GouldPeakUpper", "GouldPeakLower", "GouldScalarPeak", "GouldWindowAssembly"]
 
 [[lean_lib]]
 name = "GouldScalarRuns"
 globs = [
   "GouldArcLoss", "GouldArcGeometry", "GouldArcIntegral", "GouldArcNormalize",
-  "GouldDecayScale", "GouldGaussianTail", "GouldModelIdentity", "GouldPhaseTransfer",
+  "GouldCorrectedCrossings", "GouldDecayScale", "GouldGaussianTail", "GouldModelIdentity", "GouldPhaseTransfer",
   "GouldRelocation", "GouldRunTransfer", "GouldRunTransferApplication", "GouldSaddleWindow",
   "GouldScalarRuns", "GouldSignCount", "GouldUpperEstimate"
 ]

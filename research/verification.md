@@ -1,6 +1,6 @@
 # Verification
 
-Both `lake build` and `lake build GouldScalarRuns` passed with Lean 4.35.0-rc2 and the pinned mathlib revision. Some modules produce style lints about tactic syntax or unused variables. Lean also compiled the complete `GouldScalarRuns.lean` theorem file without warnings. The two audit scripts inspected 30 declarations, including the row theorem, signed peak rate, first-column run spacing, and change count. Each reported exactly `propext`, `Classical.choice`, and `Quot.sound`.
+Both `lake build` and `lake build GouldScalarRuns` passed with Lean 4.35.0-rc2 and the pinned mathlib revision. Some modules produce style lints about tactic syntax or unused variables. Lean also compiled the complete `GouldScalarRuns.lean` theorem file without warnings. The two audit scripts inspected 37 declarations, including the row theorem, signed peak rate, first-column run spacing, and change count. Each reported exactly `propext`, `Classical.choice`, and `Quot.sound`.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -39,7 +39,7 @@ The [amplitude manuscript](scalar-amplitude.md) explains the transfer between ra
 
 Lean checked the unconditional declarations in `GouldScalarRuns.lean`. The estimates in the table above give `scalar_gaussian_approximation_real` for the actual Gould contour. The theorems `scalar_all_changes` and `scalar_half_log_spacing` cover every sufficiently late change of the original residual, with zero terms omitted. The theorems `scalar_phase_count` and `scalar_change_count_asymptotic` bound the difference between the count and $\Phi(N)/\pi$ and give its asymptotic constant 2.
 
-Use `lake build GouldScalarRuns` for the sign-run target, then `lake env lean research/ScalarRunAudit.lean` to inspect the six main declarations. All six reported exactly `propext`, `Classical.choice`, and `Quot.sound`. Use `lake build` and `lake env lean research/Audit.lean` for the row, amplitude, and saddle declarations. The density, arcsine distribution, and quantitative exceptional-set bound remain manuscript results.
+Use `lake build GouldScalarRuns` for the sign-run target, then `lake env lean research/ScalarRunAudit.lean` to inspect the six run declarations and five declarations from the next correction. All eleven reported exactly `propext`, `Classical.choice`, and `Quot.sound`. Use `lake build` and `lake env lean research/Audit.lean` for the row, amplitude, and saddle declarations. The density, arcsine distribution, and quantitative exceptional-set bound remain manuscript results.
 
 To inspect a dependency list, first run `lake build`, then pass the desired declaration to Lean. For example:
 
@@ -52,3 +52,9 @@ LEAN
 ```
 
 The [experiment instructions](experiments/README.md) document the finite GMP and Python checks. The 50,005,000 signs and the exhaustive minimality check over earlier heights were computed outside Lean. The [earlier manuscript](saddle-draft.md) gives the proposed complex-asymptotic results and their paper proofs.
+
+## First-correction and higher-order results
+
+`GouldCorrectedCrossings.lean` checks the first two Gaussian contraction polynomials, their rational decompositions, the limits $\operatorname{Im}C_1\to-\pi/6$ and $\operatorname{Im}C_2/\log x\to\pi/72$, and the integer rounding consequence of an ordered pair of crossings. It is imported by `GouldScalarRuns`. The separate `GouldRatioResidues` module proves the twelve determinant residues modulo 64 for the actual Bell and Gould rows. The remaining finite degree counts used in the 2-adic argument were checked by `verify_ratio_gaps.py`.
+
+The uniform second-order contour estimate, the $1/(36j^2)$ mismatch window, its lattice-point count, the growing-order rule and its sparse exceptions, and the 2-adic equality bound have paper proofs. Their full analytic and arithmetic proofs have yet to be checked in Lean. The 20,000-row interval comparison and the Dobiński series certificate run independently of Lean. [Corrected crossings](corrected-crossings.md) · [Subpolynomial exceptions](sparse-crossings.md) · [2-adic argument](two-adic-zeros.md) · [Finite rational rule](series-signs.md).

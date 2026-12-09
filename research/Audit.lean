@@ -1,4 +1,5 @@
 import KnuthGould
+import GouldRatioResidues
 
 #print axioms KnuthGould.integral_eq_critical
 #print axioms KnuthGould.eulerGompertz_exactly_two
@@ -24,3 +25,6 @@ import KnuthGould
 #print axioms KnuthGould.BellReference.dobinski
 #print axioms KnuthGould.signed_scalar_peak_limsup
 #print axioms KnuthGould.PeakLower.both_signs_window
+
+#print axioms KnuthGould.RatioResidues.determinant_residue
+#print axioms KnuthGould.RatioResidues.first_columns_independent

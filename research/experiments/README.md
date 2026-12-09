@@ -31,11 +31,25 @@ cp delta_interval.txt analyze.py replay-analytic/
 
 The Python enclosure uses rational series and directed integer rounding. Its interval has width $2^{-5000}$. The first 5,000 rows contain 12,502,500 cells, with zero ambiguous signs. Row 1 is negative, 1,265 rows have one linear change, and 3,734 have two. The two independent enclosures produced identical row summaries. The optional comparison uses NumPy, SciPy and pandas. Across first-column indices 100 through 5,000, the leading phase misses index 275 and the first corrected phase has no observed mismatch. Lambert W evaluation in this comparison uses floating point.
 
-## Certified saddle signs through row 10,000
+## Certified first-column signs through row 20,000
 
-Run `python3 certify_phase.py` with the GNU MPFI runtime library on GNU/Linux. The verifier checks 9,901 first-column indices, from 100 through 10,000 inclusive. The leading Gaussian formula disagrees only at index 275. Including the first saddle correction gives the correct sign at every tested index. Every one of the 19,802 prediction intervals excludes zero.
+Run the commands below from this directory with GMP, a C++17 compiler, Python 3 and the GNU MPFI runtime on GNU/Linux. The two output files are intermediate certificates. The first contains a dyadic enclosure for $\delta$ with denominator $2^{10500}$. The second contains one strict sign per printed row.
 
-For each index $n$, set $b=2\pi-\arctan(1/u)$ and $a=ub$. The function $a+\tfrac12\log(a^2+b^2)$ increases strictly for $u>0$. The script uses binary64 to propose two positive dyadic endpoints, then verifies with 128-bit outward-rounded interval arithmetic that the function lies strictly below $\log n$ at the left endpoint and strictly above it at the right. This brackets the unique first upper saddle $s=a+ib$. The script evaluates both phase formulas on the resulting interval and compares their strict signs with the integer certificate.
+```sh
+mkdir -p replay
+g++ -std=c++17 -O3 certify_column.cpp -lgmpxx -lgmp -o replay/certify_column
+python3 -c 'from certify_delta import delta_interval; print(*delta_interval(10500,8192,25000),sep="\n")' > replay/delta_column.txt
+replay/certify_column 20000 10500 < replay/delta_column.txt > replay/first_column.txt
+python3 certify_phase.py --column replay/first_column.txt
+```
+
+The column replay starts from exact dyadic bounds, propagates interval endpoints by addition and periodically divides all cells by the same power of two. It rounds the lower endpoints down and the upper endpoints up. It fails immediately if the first cell has an ambiguous sign. The SHA-256 digest of the complete output is `f13996bd5c84e69f5d564a7e2ac1cc2a42ee281f6f7e48481591a243754f905d`. The default command `python3 certify_phase.py` compares against the independently certified, checked-in 10,000-row table.
+
+For $\theta\in(0,\pi)$ put $b=2\pi-\theta$, $a=b\cot\theta$. Then $a+\log(b/\sin\theta)$ decreases from $+\infty$ to $-\infty$. Its derivative is $-[(b+\sin\theta\cos\theta)^2+\sin^4\theta]/(b\sin^2\theta)$. For each index $n$, two binary64 proposals are checked with outward-rounded interval arithmetic to bracket the solution at $\log n$. The verifier then evaluates both phase signs using 128-bit MPFI. All 40,000 prediction intervals exclude zero. The leading formula misses printed rows 1, 7, 16, 275 and 18,348. The first correction misses none. Using the scalar initial $\rho_1=1-\delta$ changes its leading mismatch list to 7, 16, 275 and 18,348 and its corrected mismatch list to 1.
+
+For an independent certificate at a selected index, run `python3 certify_scalar.py 275 18348`. This uses the [Dobiński-type derivative series](../series-signs.md) and a geometric tail. It certifies a negative residual at 275 and a positive one at 18,348. To evaluate the higher-order model numerically, run `python3 saddle_sign.py 275 18348` with mpmath. Its displayed margin compares the computed score to the asymptotic flagging threshold. The interval verifiers above supply finite strict-sign certificates.
+
+The finite rational program uses only Python’s standard library. Run `python3 rational_scalar.py 2 7 16` for signs $-,+,+$. Use `--exponential` for the staged rule with at most six undecided rows per block. It tries the larger cutoffs only if earlier ones give an ambiguous interval. The adaptive MPFI series is faster for large individual indices. [Finite rule and counting proof](../series-signs.md).
 
 The standard-library command `python3 check_runs.py` also counts runs directly in the certified signs. All 215 complete runs starting at or above 9,000 have length four (78 runs) or five (137 runs). At index 10,000, the asymptotic run length $\tfrac12\log n$ equals about 4.61.
 
