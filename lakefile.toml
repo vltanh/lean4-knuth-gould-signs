@@ -15,7 +15,8 @@ globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixe
 name = "GouldScalarRuns"
 globs = [
   "GouldArcLoss", "GouldArcGeometry", "GouldArcIntegral", "GouldArcNormalize",
-  "GouldCorrectedCrossings", "GouldDecayScale", "GouldGaussianTail", "GouldModelIdentity", "GouldPhaseTransfer",
+  "GouldCorrectedCrossings", "GouldCorrectedScore", "GouldStirlingCoefficients", "GouldPhaseVerdict",
+  "GouldDecayScale", "GouldGaussianTail", "GouldModelIdentity", "GouldPhaseTransfer",
   "GouldRelocation", "GouldRunTransfer", "GouldRunTransferApplication", "GouldSaddleWindow",
   "GouldScalarRuns", "GouldSignCount", "GouldUpperEstimate"
 ]

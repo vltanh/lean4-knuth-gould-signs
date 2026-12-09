@@ -56,3 +56,26 @@ The standard-library command `python3 check_runs.py` also counts runs directly i
 ## First row to attain the height bound
 
 Run `python3 first_three.py`. The script takes a rational enclosure from row 27 and uses exact fractions. It rules out three crossings of **any** horizontal level at the integral slope for all 8,568 ordered quadruples in rows 2–17, then certifies height 375 on row 18. For an alternating quadruple, every proposed low value must be less than every proposed high. A single interval pair in the reverse order rules that orientation out.
+
+## Certified first-column signs through row 100,000,000
+
+Every printed first-column sign agrees with the first corrected formula through row 100,000,000. The two extended ranges had zero disagreements and zero unresolved rows. Their exact counts, sign digests, error estimates and replay commands are in the [contiguous certificate](contiguous-first-correction.md).
+
+## Direct tests on the original integer grid
+
+The local contour verifier integrates the first complex saddle and gives explicit error bounds for the omitted arc and the quadrature. The far-index verifier uses the second-order saddle error bound and needs only a few elementary functions at high precision. Both return an undecided result when their enclosures do not determine a sign. [Local contour proof](../contour-certificate.md) · [Far-index proof](../effective-phase.md).
+
+```sh
+python3 certify_local_phase.py 18348 20001 1000000
+python3 certify_far_phase.py --pow2 10000 --offset 1131
+python3 certify_far_phase.py --pow2 10000 --offset 1132
+```
+
+The last two commands certify a positive and then a negative residual at successive integers. The [near-crossing example](../near-grid.md) gives a row where the first corrected score has magnitude below $2^{-500}$. These examples use the original integer grid.
+
+To compare the first prediction with the actual residual using a growing number of corrections, run the commands below. The verifier uses outward-rounded MPFI intervals. It prints both signs whenever it certifies agreement or disagreement, and prints `?` for an undecided row. The first command returns negative agreement at order two. The second returns negative agreement at order three. The [algorithm and counting proof](../deciding-the-first-correction.md) bounds the number of undecided comparisons.
+
+```sh
+python3 certify_phase_comparison.py --pow2 1500 --offset 93
+python3 certify_phase_comparison.py --pow2 32000
+```
