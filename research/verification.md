@@ -1,6 +1,6 @@
 # Verification
 
-Both `lake build` and `lake build GouldScalarRuns` passed with Lean 4.35.0-rc2 and the pinned mathlib revision. Some modules produce style lints about tactic syntax or unused variables. Lean also compiled the complete `GouldScalarRuns.lean` theorem file without warnings. The two audit scripts inspected 37 declarations, including the row theorem, signed peak rate, first-column run spacing, and change count. Each reported exactly `propext`, `Classical.choice`, and `Quot.sound`.
+Both `lake build` and `lake build GouldScalarRuns` passed with Lean 4.35.0-rc2 and the pinned mathlib revision. Some modules produce style lints about tactic syntax or unused variables. Lean also compiled the complete `GouldScalarRuns.lean` theorem file without warnings. The two audit scripts inspected 37 declarations, including the row theorem, signed peak rate, first-column run spacing, and change count. The audits report only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound` across these declarations.
 
 | Declaration | What it checks |
 | --- | --- |
