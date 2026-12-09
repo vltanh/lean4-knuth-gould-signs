@@ -1,0 +1,7 @@
+/.lake/
+/research/experiments/verify
+/research/experiments/hull_bracket
+/research/experiments/replay*/
+/research/experiments/row_signs.csv
+/research/experiments/samples.csv
+__pycache__/

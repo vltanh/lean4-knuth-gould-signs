@@ -1,0 +1,22 @@
+name = "KnuthGould"
+version = "0.1.0"
+defaultTargets = ["KnuthGould"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "KnuthGould"
+globs = ["KnuthGould", "GouldShape", "GouldInterlace", "GouldRatios", "GouldMixed", "GouldPositive", "GouldGrowth", "GouldFlow", "GouldIntegral", "GouldIdentification", "GouldExactCycles", "GouldClassical", "GouldCertificate", "GouldRatioResidues", "GouldSharp", "GouldSharpness", "GouldEntire", "GouldContour", "GouldLocalization", "GouldSaddleGeometry", "GouldSignedMass", "GouldMassScale", "GouldMassRate", "GouldAmplitude", "GouldGaussian", "GouldLocalModel", "GouldPhaseDerivative", "GouldPoissonMoment", "GouldPointMass", "GouldBellReference", "GouldCoefficientPeak", "GouldPeakUpper", "GouldPeakLower", "GouldScalarPeak", "GouldWindowAssembly"]
+
+[[lean_lib]]
+name = "GouldScalarRuns"
+globs = [
+  "GouldArcLoss", "GouldArcGeometry", "GouldArcIntegral", "GouldArcNormalize",
+  "GouldCorrectedCrossings", "GouldCorrectedScore", "GouldStirlingCoefficients", "GouldPhaseVerdict",
+  "GouldDecayScale", "GouldGaussianTail", "GouldModelIdentity", "GouldPhaseTransfer",
+  "GouldRelocation", "GouldRunTransfer", "GouldRunTransferApplication", "GouldSaddleWindow",
+  "GouldScalarRuns", "GouldSignCount", "GouldUpperEstimate"
+]
