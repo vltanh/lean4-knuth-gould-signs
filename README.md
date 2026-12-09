@@ -2,66 +2,84 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-knuth-gould-signs/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-knuth-gould-signs/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-Split numbered people into groups and order the groups by their smallest member.
-How often does the last group have just one person? With three people, this
-happens in three of the five possible groupings. As the number of people grows,
-the fraction approaches **59.6347%**. [Gould and Bell numbers](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=43) ·
+Split $n$ numbered people into nonempty groups and order the groups by their
+smallest member. The **Bell number** $B_n$ counts all groupings. The **Gould
+number** $A_n$ counts those whose last group has just one person. With three
+people, the last group has one person in three of the five possible groupings.
+As $n$ grows, the fraction $A_n/B_n$ approaches **59.6347%**.
+[Gould and Bell numbers](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=43) ·
 [Proof of the limit](https://math.sun.ac.za/swagner/gould.pdf)
 
-Use that percentage to estimate how many groupings have a one-person last group.
-With three people the estimate is about $2.982$, just below the actual count of
-$3$. With five people it is about $31.010$, just above the actual count of $31$.
-Donald Knuth tabulated the signs of these errors and asked about the patterns
-they form. [Knuth’s sign question](https://doi.org/10.54550/ECA2021V1S1I9)
+## The Bell and Gould triangles
 
-Lean proves **at most two sign changes across any row** and gives the spacing
-and size of the oscillations down the first column.
-[Manuscript (PDF)](docs/paper/main.pdf) · [Markdown source](docs/paper/knuth-gould-signs.md)
+In both triangles, **row $n$** is the horizontal line for people numbered $1$
+through $n$. It has $n$ entries, with **columns $0$ through $n-1$** from left
+to right.
 
-![At left, the first rows of the triangle show diagonal bands of blue positive cells and gold negative cells. At right, the first-column signs around row 4000 switch in short runs.](docs/figures/gould-signs.png)
+```text
+                Bell triangle        Gould triangle
+column k        0   1   2   3        0   1   2   3
+row 2           2   1                1   1
+row 3           5   3   2            3   2   1
+row 4          15  10   7   5        9   6   4   3
+```
 
-*The triangle groups nearby signs into bands. Down the first column, each dot is
-one row and the height of the dot shows its sign.*
+For $n\ge2$, the entries count groupings with a restriction. In column $k$,
+person 1 must be in a different group from each of the people numbered $2$
+through $k+1$. The Bell entry $B_{n,k}$ counts all groupings that satisfy this
+rule. The Gould entry $A_{n,k}$ counts those whose last group also has one
+person. Column $0$ has no restriction, so its entries are $B_n$ and $A_n$.
+[Bell triangle](https://oeis.org/A011971) ·
+[Knuth’s interpretation of the Gould entries](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=178)
+
+Both triangles grow by the same addition rule from row 2. Copy the leftmost
+entry of the row above to the right end of the new row. Fill the rest from
+right to left, adding the entry directly above to the entry immediately to the
+right. In Bell row 4, the $7$ is the $2$ above it plus the $5$ to its right.
 
 ## The sign pattern
 
-**Across a row.** Skip exact zeros and imagine joining the ends of the row
-to make a circle. All the pluses are together and all the minuses are together,
-whatever estimating multiplier is used. At the limiting fraction, every row
-from row 2 has both signs.
+At each cell, use $t$ times the Bell entry to estimate the Gould entry. The
+error $A_{n,k}-tB_{n,k}$ is positive when the estimate is too low and negative
+when it is too high. Knuth used the limiting fraction $t=\delta\approx0.596347$,
+where $\delta$ is the Euler–Gompertz constant. In row 4, column 2, person 1
+must be apart from both 2 and 3. Of the seven groupings that meet that rule,
+four have a one-person last group. The estimate $7\delta\approx4.174$ is above
+that count, so the cell gets a minus sign. The signs across row 4 are
+`+ + - +`. Knuth asked about the patterns of these signs.
+[Knuth’s sign table](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=179) ·
+[Knuth’s sign question](https://doi.org/10.54550/ECA2021V1S1I9)
+
+![Positive and negative errors form diagonal bands in the triangle. The first-column signs near row 4000 occur in short runs.](docs/figures/gould-signs.png)
+
+*The left plot shows the sign of each cell’s error. The right plot follows
+column $0$, where the error is $\rho_n=A_n-\delta B_n$, as $n$ increases.*
+
+**Across a row.** For any multiplier $t$, Lean proves at most two sign changes
+when reading from left to right and skipping exact zeros. If you join the
+ends of the row to make a circle, all the pluses are together and all the
+minuses are together. At $t=\delta$, every row from row 2 has both signs.
 
 **Down the first column.** A sign change at a large row number $n$ is followed
 by the next change about $\tfrac12\log n$ rows later. The number of changes
 strictly before row $N$ is asymptotic to $2N/\log N$. Here $\log$ is the natural
 logarithm.
+[Manuscript (PDF)](docs/paper/main.pdf) · [Markdown source](docs/paper/knuth-gould-signs.md)
 
-## Definitions
+## Lean indexing
 
-The **Bell number** $B_n$ counts all groupings of $n$ numbered people. The
-**Gould number** $A_n$ counts those whose last group has one person. For three
-people, the last group is a singleton in `{1,2}, {3}`, `{1,3}, {2}` and
-`{1}, {2}, {3}`. The other groupings are `{1,2,3}` and `{1}, {2,3}`.
-
-The two counts occur on the left edge of the Bell and Gould triangles. Row 2
-starts with $(2,1)$ for Bell and $(1,1)$ for Gould. For either triangle, copy
-the old leftmost entry to the new right endpoint. Fill from right to left by
-adding the old entry directly above to the new entry immediately to the right.
-For example, $(2,1)$ gives $(5,3,2)$.
-
-Write $A_{n,k}$ and $B_{n,k}$ for the entries in printed row $n$, with columns
-starting at zero. At an estimating multiplier $t$, the error at a position is
-$A_{n,k}-t B_{n,k}$. Knuth’s multiplier is the Euler–Gompertz constant
-$\delta=\int_0^\infty e^{-v}/(1+v)\,dv$. Row 4 has Gould entries $(9,6,4,3)$
-and Bell entries $(15,10,7,5)$, giving signs `+ + - +` at $t=\delta$.
+Lean numbers the rows from zero. `bell n k` and `gould n k` use row `n + 2`
+of the printed triangle and the same column `k` as above. For example, row 4,
+column 2 is `gould 2 2` in the Gould triangle.
 
 ```lean
 def residual (t : K) (n k : Nat) : K := gould n k - t * bell n k
 ```
 
-Lean row `n` denotes printed row `n + 2`. From printed row 2 onwards,
-the leftmost error is the scalar error $\rho_n=A_n-\delta B_n$.
-The scalar sequence starts with $\rho_0=-\delta$ and $\rho_1=1-\delta$.
-Knuth’s printed row 1 contains $-\delta$. [Lean definitions](KnuthGould/Defs.lean)
+The scalar error sequence starts with $\rho_0=-\delta$ and $\rho_1=1-\delta$.
+From $n=2$ onward, $\rho_n$ is the error at printed row $n$, column $0$.
+The sign in Knuth’s printed row 1 comes from $-\delta$.
+[Lean definitions](KnuthGould/Defs.lean)
 
 ## Results
 
