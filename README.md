@@ -1,142 +1,124 @@
-# Sign patterns in Knuth's Gould triangle
+# Sign patterns in Knuth's Gould triangle, in Lean 4
 
-Suppose people numbered 1, 2 and 3 split into groups. Write the groups in order of
-their smallest member. How often does the last group consist of just one person?
+[![Lean Action CI](https://github.com/vltanh/lean4-knuth-gould-signs/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-knuth-gould-signs/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-| The grouping | Is the last group a single person? |
+Split numbered people into groups and order the groups by their smallest member.
+How often does the last group have just one person? With three people, this
+happens in three of the five possible groupings. As the number of people grows,
+the fraction approaches **59.6347%**. [Gould and Bell numbers](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=43) ·
+[Proof of the limit](https://math.sun.ac.za/swagner/gould.pdf)
+
+Use that percentage to estimate how many groupings have a one-person last group.
+With three people the estimate is about $2.982$, just below the actual count of
+$3$. With five people it is about $31.010$, just above the actual count of $31$.
+Donald Knuth tabulated the signs of these errors and asked about the patterns
+they form. [Knuth’s sign question](https://doi.org/10.54550/ECA2021V1S1I9)
+
+Lean proves **at most two sign changes across any row** and gives the spacing
+and size of the oscillations down the first column.
+[Manuscript (PDF)](docs/paper/main.pdf) · [Markdown source](docs/paper/knuth-gould-signs.md)
+
+![At left, the first rows of the triangle show diagonal bands of blue positive cells and gold negative cells. At right, the first-column signs around row 4000 switch in short runs.](docs/figures/gould-signs.png)
+
+*The triangle groups nearby signs into bands. Down the first column, each dot is
+one row and the height of the dot shows its sign.*
+
+## The sign pattern
+
+**Across a row.** Skip exact zeros and imagine joining the ends of the row
+to make a circle. All the pluses are together and all the minuses are together,
+whatever estimating multiplier is used. At the limiting fraction, every row
+from row 2 has both signs.
+
+**Down the first column.** A sign change at a large row number $n$ is followed
+by the next change about $\tfrac12\log n$ rows later. The number of changes
+strictly before row $N$ is asymptotic to $2N/\log N$. Here $\log$ is the natural
+logarithm.
+
+## Definitions
+
+The **Bell number** $B_n$ counts all groupings of $n$ numbered people. The
+**Gould number** $A_n$ counts those whose last group has one person. For three
+people, the last group is a singleton in `{1,2}, {3}`, `{1,3}, {2}` and
+`{1}, {2}, {3}`. The other groupings are `{1,2,3}` and `{1}, {2,3}`.
+
+The two counts occur on the left edge of the Bell and Gould triangles. Row 2
+starts with $(2,1)$ for Bell and $(1,1)$ for Gould. For either triangle, copy
+the old leftmost entry to the new right endpoint. Fill from right to left by
+adding the old entry directly above to the new entry immediately to the right.
+For example, $(2,1)$ gives $(5,3,2)$.
+
+Write $A_{n,k}$ and $B_{n,k}$ for the entries in printed row $n$, with columns
+starting at zero. At an estimating multiplier $t$, the error at a position is
+$A_{n,k}-t B_{n,k}$. Knuth’s multiplier is the Euler–Gompertz constant
+$\delta=\int_0^\infty e^{-v}/(1+v)\,dv$. Row 4 has Gould entries $(9,6,4,3)$
+and Bell entries $(15,10,7,5)$, giving signs `+ + - +` at $t=\delta$.
+
+```lean
+def residual (t : K) (n k : Nat) : K := gould n k - t * bell n k
+```
+
+Lean row `n` denotes printed row `n + 2`. From printed row 2 onwards,
+the leftmost error is the scalar error $\rho_n=A_n-\delta B_n$.
+The scalar sequence starts with $\rho_0=-\delta$ and $\rho_1=1-\delta$.
+Knuth’s printed row 1 contains $-\delta$. [Lean definitions](KnuthGould/Defs.lean)
+
+## Results
+
+The Challenge gives the statements in Mathlib’s vocabulary, and the Solution
+proves them from the library. The declarations below are in the
+`KnuthGouldChallenge` namespace. [Challenge](Palomar/Challenge.lean) ·
+[Solution](Palomar/Solution.lean) · [Statement alignment](Palomar/formalization.yaml)
+
+| Question | Answer | Lean declaration |
+| --- | --- | --- |
+| How often can a row change sign? | Each sign forms at most one block when the ends are joined. At $\delta$, each row has exactly two cyclic changes. | `cyclic_variation`, `critical_cyclic_variation` |
+| Which multiplier keeps both signs in every row? | Only $\delta$. In row $n$, all Gould-to-Bell ratios lie within $1/n$ of it. | `unique_mixed_slope`, `uniform_ratio_error` |
+| How often can a row cross a horizontal level or a polynomial? | A barrier of degree $d$ permits at most $d+3$ crossings. At multiplier $5/8$, the bound is attained in every degree. At $\delta$, row 18 crosses the horizontal level $375$ three times. | `polynomial_crossing_bound`, `polynomial_crossing_sharp`, `critical_horizontal_crossings` |
+| How long does a first-column sign persist? | The gap between successive changes is asymptotic to $\tfrac12\log n$. The count before $N$ differs by a bounded amount from an explicit phase divided by $\pi$. | `scalar_run_spacing`, `scalar_count_asymptotic`, `scalar_phase_count_bounded` |
+| How large are the strongest overestimates and underestimates? | On either sign subsequence, the upper limit of $(\log n)^2/n\cdot\log(\lvert\rho_n\rvert/B_n)$ is $-2\pi^2$. Each sufficiently late interval $[N,(1+\varepsilon)N]$ contains peaks of both signs at any lower rate. | `scalar_signed_peak_rate`, `scalar_signed_peak_window` |
+
+## Proof outline
+
+A rise or fall between two entries in a row forces a signed entry in the
+corresponding gap of the preceding row. This keeps the circular sign variation
+from increasing. Weighted averages of Bell entries shrink the range of ratios
+from row to row. A bounded solution of a differential equation identifies the
+limiting ratio. Taking differences removes polynomial barriers, and Newton
+interpolation constructs examples that attain the bound.
+
+For the first column, the coefficient formula of the generating function
+reduces the signs to an oscillating phase with controlled error. Near each
+sufficiently late crossing there is at most one integer sample whose sign
+the leading approximation leaves undecided. A separate estimate of the mass
+of the positive and negative coefficients gives the peak rate.
+
+| Step | Lean files |
 | --- | --- |
-| {1, 2, 3} | No |
-| {1, 2}, {3} | Yes |
-| {1, 3}, {2} | Yes |
-| {1}, {2, 3} | No |
-| {1}, {2}, {3} | Yes |
+| Row signs and the limiting fraction | [Shape](KnuthGould/Shape.lean), [Ratios](KnuthGould/Ratios.lean), [Identification](KnuthGould/Identification.lean) |
+| Polynomial crossings and exact examples | [Interlace](KnuthGould/Interlace.lean), [Sharpness](KnuthGould/Sharpness.lean), [Sharp](KnuthGould/Sharp.lean) |
+| Contour estimate and sign changes | [UpperEstimate](KnuthGould/UpperEstimate.lean), [RunTransfer](KnuthGould/RunTransfer.lean), [GouldScalarRuns](GouldScalarRuns.lean) |
+| Signed mass and individual peaks | [MassRate](KnuthGould/MassRate.lean), [CoefficientPeak](KnuthGould/CoefficientPeak.lean), [ScalarPeak](KnuthGould/ScalarPeak.lean) |
 
-There are five groupings, and three end in a group of one. For $n$ people, the
-**Bell number** $B_n$ counts all groupings and the **Gould number** $A_n$ counts those
-whose last group has one member. If every grouping is equally likely, the chance of a
-one-person last group is $A_n/B_n$. [Knuth’s definition of the Gould numbers](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=43)
+## Prior work and open questions
 
-## What Knuth noticed
+Asakly and coauthors proved the limiting fraction and an exponential bound on
+the relative error. Powers proved that the first-column errors oscillate without
+bound. [Asakly et al., 2014](https://math.sun.ac.za/swagner/gould.pdf) ·
+[Powers, 2026](https://arxiv.org/abs/2606.20721)
 
-As the number of people grows, the chance approaches about **59.6347%**. The limiting
-fraction is called the Euler–Gompertz constant, written $\delta$. Multiplying the
-total number of groupings by $\delta$ gives an estimate for the Gould number. For
-three people, the estimate is about $2.982$, just below the actual count of $3$.
-For five people, the estimate is about $31.010$, just above the actual count of
-$31$. [The proof of the limiting fraction](https://math.sun.ac.za/swagner/gould.pdf)
-
-The error $A_n-\delta B_n$ is positive when the estimate is too low and negative when
-it is too high. Knuth noticed that the errors often keep the same sign for several
-successive values of $n$, then switch. In the answer to exercise 190 of *The Art of
-Computer Programming*, he also drew a triangular table in which the positive and
-negative signs form bands. How much of that pattern holds for every row? How long
-are the runs down the first column? [Knuth’s discussion of the sign problem](https://doi.org/10.54550/ECA2021V1S1I9)
-
-## How to make the sign table
-
-The counts $A_n$ and $B_n$ are the first entries of two number triangles. Start
-row 2 of the Gould triangle with $(1,1)$ and row 2 of the Bell triangle with $(2,1)$.
-To make the next row, copy the old leftmost number to the new right end. Fill the
-row from right to left. Each new entry is the sum of the old entry in the same
-column and the new entry immediately to its right. For example, $(2,1)$ gives
-$(5,3,2)$ because the new entries from right to left are $2$, $1+2$, and $2+3$.
-[Knuth’s triangle rule](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=89)
-
-At each position, compare the Gould entry with $\delta$ times the matching Bell
-entry. For example, row 4 starts with $9$ versus $\delta\times15$, which gives a
-plus. In the third column, $4$ is less than $\delta\times7$, which gives a minus.
-Starting at row 2, the first sign in each row is the sign of the original counting error.
-
-| Row | Signs from left to right |
-| --- | --- |
-| 2 | `- +` |
-| 3 | `+ + -` |
-| 4 | `+ + - +` |
-| 5 | `- - - + +` |
-| 6 | `- - + + + -` |
-| 7 | `+ + + + - - -` |
-| 8 | `+ + + - - - - +` |
-
-## What the repository proves in Lean
-
-### Can the signs keep alternating across a row?
-
-A row has at most two changes from left to right, for any estimating fraction.
-Imagine joining the ends of row 4 into a circle. The pluses at its two ends form
-a single group. In every row, all the pluses are together and all the minuses
-are together when read around the circle. When counting changes, skip entries
-that are exactly zero.
-[Proof of the row pattern](KnuthGould/Shape.lean) · [Circular sign count](KnuthGould/ExactCycles.lean)
-
-### Which estimating fraction keeps both signs in every row?
-
-The exact limiting fraction $\delta$ is the only choice that gives both signs in
-every row from row 2. Pick a smaller fraction and eventually every estimate in a
-row is too low. Pick a larger fraction and eventually every estimate is too high.
-The proof shows that the ratios of matching entries in row $n$ all lie within
-$1/n$ of $\delta$. The smallest and largest ratios in each row give a lower and
-an upper bound for it.
-[Proof of the unique fraction and ratio bound](research/exact-results.md) · [Lean theorems](KnuthGould.lean)
-
-### How long are the runs down the first column?
-
-If a sign change happens at a large row number $n$, the next change comes about
-$\tfrac12\log n$ rows later, where $\log$ is the natural logarithm. For scale,
-$\tfrac12\log 10{,}000$ is about $4.6$. The number of changes before row $N$ is
-asymptotic to $2N/\log N$. A change is recorded at the first nonzero entry of
-the new sign. The proof locates each sufficiently late change near a crossing
-of an explicit comparison curve.
-[Proof of the run lengths and change count](research/phase-spacing.md) · [Lean theorems](GouldScalarRuns.lean)
-
-### What if we compare each error with a height other than zero?
-
-Draw a horizontal line at any height. A row of errors can cross that line at
-most three times. The bound is achieved at height $375$ in row 18. If the
-height varies by column according to a polynomial of degree $d$, at most
-$d+3$ crossings are possible. Using $5/8$ as the estimating fraction, that
-bound is achieved in every degree on row $d+4$, the shortest row with enough
-gaps. With the limiting fraction $\delta$, row $d+4$ cannot achieve it.
-[Crossing bound](KnuthGould/Interlace.lean) · [Sharp cases](KnuthGould/Sharpness.lean) ·
-[Examples at the limiting fraction](KnuthGould/Sharp.lean)
-
-### How big can the errors get relative to the total count?
-
-The relative error in the first column is $|A_n-\delta B_n|/B_n$, the size of
-the error as a fraction of all groupings. The largest late excursions have the
-same rate of decay whether the estimate is too high or too low. More precisely,
-writing $\rho_n=A_n-\delta B_n$, the upper limit of
-$$
-\frac{(\log n)^2}{n}\log\frac{|\rho_n|}{B_n}
-$$
-along each strict-sign subsequence is $-2\pi^2$. For any fixed $\varepsilon>0$
-and any rate below $-2\pi^2$, every sufficiently late interval
-$[N,(1+\varepsilon)N]$ contains an error of each sign above that rate on this scale.
-[Proof of the peak rate](research/scalar-amplitude.md) · [Lean theorem](KnuthGould/ScalarPeak.lean) ·
-[Peaks in fixed fractional windows](KnuthGould/PeakLower.lean)
-
-## Can we predict every first-column sign?
-
-A formula for the first-column error predicts the printed signs correctly through
-row $100{,}000{,}000$, as verified by interval arithmetic. Whether this formula
-eventually gets every sign right remains open. So does whether a Gould entry ever
-equals $\delta$ times its matching Bell entry exactly. The companion manuscripts
-give sharper estimates and bounds on the possible exceptions.
+Interval arithmetic verifies that the first corrected saddle formula predicts
+the printed first-column signs through row $100{,}000{,}000$. It remains open
+whether that formula eventually gets every sign right, and whether a Gould
+entry ever equals $\delta$ times its matching Bell entry exactly.
 [Interval certificate](research/experiments/contiguous-first-correction.md) ·
-[Open questions](research/questions.md) · [Lean verification scope](research/verification.md)
+[Open questions](research/questions.md)
 
-## Reading and checking the proofs
+## Verification
 
-Lean is a proof assistant that checks each formal proof. The paper explains the
-arguments in mathematical prose. The Palomar Challenge gives the formal statements,
-and the Solution supplies their proofs.
-[Paper](docs/paper/knuth-gould-signs.md) · [Challenge](Palomar/Challenge.lean) ·
-[Solution](Palomar/Solution.lean)
-
-In the Lean files, `gould n k` and `bell n k` refer to column `k`, starting at zero on
-the left, in printed row `n + 2`. The exact limiting fraction is
-$\delta=\int_0^\infty e^{-v}/(1+v)\,dv$. The scalar error starts with
-$\rho_0=-\delta$ and $\rho_1=1-\delta$. The single entry in Knuth’s printed row 1
-has error $-\delta$. [Shared definitions](KnuthGould/Defs.lean)
+Lean and Mathlib are pinned at `v4.35.0-rc2`. The axiom audit covers the proof
+library and Solution, and Comparator checks the Challenge against the Solution.
+[Verification guide](docs/verification.md)
 
 ```sh
 lake exe cache get
@@ -144,13 +126,25 @@ lake build
 lake env lean scripts/Audit.lean
 python3 scripts/sync_challenge_defs.py --check
 lake env lake comparator --config=Palomar/comparator.json
-python3 research/experiments/first_three.py
 ```
 
-Lean and Mathlib are pinned at `v4.35.0-rc2`. The axiom audit covers the library
-and Solution, including private declarations. Comparator uses Bubblewrap and NanoDa.
-The numerical certificates have separate replay instructions.
-[Registry metadata](Palomar/formalization.yaml) · [Comparator configuration](Palomar/comparator.json) ·
-[Certificate replays](research/experiments/README.md)
+[Comparator configuration](Palomar/comparator.json) · [Palomar metadata](Palomar/formalization.yaml)
 
-[Credits](docs/CREDITS.md) · [Apache-2.0 license](LICENSE)
+## Layout
+
+```text
+KnuthGould/  Triangle definitions, exact proofs and first-column estimates
+Palomar/     Challenge, Solution, Comparator configuration and metadata
+docs/        Verification guide, figures and credits
+docs/paper/  Manuscript PDF and Markdown source
+research/    Proof notes and arithmetic replays
+scripts/     Axiom audit and shared-definition sync
+```
+
+## Credits
+
+The-Anh Vu-Le directs the work. [Credits](docs/CREDITS.md)
+
+## License
+
+[Apache-2.0](LICENSE).

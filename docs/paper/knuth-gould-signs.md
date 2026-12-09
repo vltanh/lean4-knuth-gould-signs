@@ -1,22 +1,33 @@
 # Sign patterns in Knuth's Gould triangle
 
-**Abstract.** For any real slope, the Gould triangle minus that multiple of the Bell triangle
-has at most one circular block of each strict sign per row. The Euler–Gompertz constant is
-the unique slope for which both signs occur in every row of width at least two. A polynomial
-barrier of degree $d$ allows at most $d+3$ linear crossings, a bound attained in every degree.
-In the first column, successive changes are separated by asymptotically half the logarithm of
-the row index. For either sign the normalized logarithmic peak rate relative to the Bell numbers
-is $-2\pi^2$.
+**Theorem.** For any real multiplier of the Bell triangle, subtracting that multiple
+from the Gould triangle gives at most one circular block of each strict sign per row.
+The Euler–Gompertz constant is the unique multiplier giving both signs in every row
+of width at least two. A polynomial barrier of degree $d$ allows at most $d+3$ linear
+crossings, with equality attained in every degree. In the first column the gap between
+successive sign changes near row $n$ is asymptotic to $\tfrac12\log n$. For each sign,
+the sharp normalized logarithmic peak rate relative to the Bell numbers is $-2\pi^2$.
+
+Knuth asked about the bands of pluses and minuses in his table and the runs of a
+single sign down its first column. A gap argument gives the row theorem. Finite
+differences handle polynomial barriers, and a complex saddle estimate tracks the
+changes in the first column.
+[Knuth’s discussion](https://doi.org/10.54550/ECA2021V1S1I9)
+
+![Signs across the Gould triangle and down its first column. Blue denotes a positive error and gold a negative error.](../figures/gould-signs.png)
 
 ## The triangles and the sign question
 
-Knuth drew attention to the signs in the table accompanying exercise 190 of §7.2.2.1
-of *The Art of Computer Programming*. Asakly, Blecher, Brennan, Knopfmacher, Mansour and Wagner
-proved the scalar ratio limit and bounded the relative error by an exponential on the scale
-$n/(\log n)^2$. Powers proved that the scalar errors oscillate without bound.
-[Knuth interview](https://doi.org/10.54550/ECA2021V1S1I9) ·
-[Asakly et al., 2014](https://math.sun.ac.za/swagner/gould.pdf) ·
-[Powers, 2026](https://arxiv.org/abs/2606.20721)
+The Bell number $B_n$ counts the ways of splitting $n$ numbered people into nonempty
+groups. Order the groups by their smallest member. The Gould number $A_n$ counts
+the groupings whose final group contains just one person. For three people there
+are five groupings, and three end in a single person. Asakly, Blecher, Brennan,
+Knopfmacher, Mansour and Wagner showed that $A_n/B_n$ tends to the Euler–Gompertz
+constant $\delta\approx0.596347$. The sign of $A_n-\delta B_n$ tells whether the
+estimate $\delta B_n$ is too low or too high. Knuth posed the sign question in
+exercise 190 of §7.2.2.1 of *The Art of Computer Programming*.
+[Knuth, exercises 188–190](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=89) ·
+[Asakly et al., 2014](https://math.sun.ac.za/swagner/gould.pdf)
 
 Write $A_{n,k}$ and $B_{n,k}$ for the Gould and Bell entries in printed row $n\ge2$,
 with columns $0\le k<n$ from left to right. Their row-two seeds are $(1,1)$ and $(2,1)$.
@@ -276,4 +287,17 @@ the Gaussian coefficient algebra, modular determinant evaluations and the sign
 implications of phase ordering.
 [Higher-order phases](../../research/phase-brackets.md) ·
 [Exact zeros](../../research/two-adic-zeros.md) ·
-[Verification scope](../../research/verification.md)
+[Verification scope](../verification.md)
+
+## References
+
+- Walaa Asakly, Aubrey Blecher, Charlotte Brennan, Arnold Knopfmacher, Toufik
+  Mansour and Stephan Wagner. *Set partition asymptotics and a conjecture of
+  Gould and Quaintance*. Journal of Mathematical Analysis and Applications 416
+  (2014), 672–682. [Article](https://math.sun.ac.za/swagner/gould.pdf)
+- Donald E. Knuth. *The Art of Computer Programming*, volume 4, fascicle 5, §7.2.2.1,
+  exercises 188–190. 2019. [Pre-fascicle](https://www.ioccc.org/2019/ciura/fasc5c.pdf#page=89)
+- Toufik Mansour. *Interview with Don Knuth*. Enumerative Combinatorics and
+  Applications 1 (2021), S3I9. [DOI](https://doi.org/10.54550/ECA2021V1S1I9)
+- Michael R. Powers. *Unbounded Oscillation of Euler-Gompertz Diophantine Errors
+  from Bell and Gould Numbers*. 2026. [arXiv](https://arxiv.org/abs/2606.20721)

@@ -1,4 +1,6 @@
-# Lean verification
+# Verification
+
+## Lean proofs
 
 The [Challenge](../Palomar/Challenge.lean) covers the row sign theorem, the sharp
 polynomial barrier results, the first-column change locations, gaps and counts, and
@@ -6,6 +8,17 @@ the signed peak rate. The [Solution](../Palomar/Solution.lean) proves the corres
 statements from the library. The [axiom audit](../scripts/Audit.lean) checks every
 library and Solution declaration, including private helpers, against Lean's standard
 axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+Run the checks from the repository root with the toolchain in
+[lean-toolchain](../lean-toolchain). Comparator uses Bubblewrap.
+
+```sh
+lake exe cache get
+lake build
+lake env lean scripts/Audit.lean
+python3 scripts/sync_challenge_defs.py --check
+lake env lake comparator --config=Palomar/comparator.json
+```
 
 ## Main proof dependencies
 
@@ -33,5 +46,21 @@ The uniform higher-order contour error, ordering of the true and corrected phase
 subpolynomial comparison bounds and 2-adic interpolation are proved in the companion
 manuscripts. The finite sign tables and the exclusion of earlier rows from attaining
 three horizontal crossings use independent certificate replays.
-[Manuscript](../docs/paper/knuth-gould-signs.md) · [Phase ordering](phase-brackets.md) ·
-[2-adic argument](two-adic-zeros.md) · [Replays](experiments/README.md)
+[Manuscript](paper/knuth-gould-signs.md) · [Phase ordering](../research/phase-brackets.md) ·
+[2-adic argument](../research/two-adic-zeros.md)
+
+
+## Arithmetic replays
+
+The horizontal-crossing replay uses exact fractions to rule out earlier rows
+and verify the row 18 witness. The first-column replay compares the certified
+signs with the leading and first corrected phase predictions.
+
+```sh
+python3 research/experiments/first_three.py
+python3 research/experiments/check_runs.py
+```
+
+The full triangular sign table uses exact C++ arithmetic with GMP. The
+corrected-phase certificates use outward-rounded interval arithmetic.
+[Commands and dependencies](../research/experiments/README.md)
