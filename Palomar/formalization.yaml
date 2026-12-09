@@ -4,12 +4,15 @@ version: "v0.4"
 project:
   name: "Sign patterns in Knuth's Gould triangle"
   description: >-
-    Every Gould row minus a real multiple of its Bell row has at most one circular block
-    of each strict sign. The Euler–Gompertz integral is the unique multiplier giving both
-    signs in every row. Polynomial barriers satisfy a sharp degree-dependent crossing bound.
-    In the first column, successive sign changes have half-logarithmic spacing, and
-    positive peaks and negative troughs have the same sharp logarithmic rate relative
-    to the Bell numbers.
+    The first column of Knuth's Gould triangle counts partitions whose last block has
+    one member when the blocks are ordered by their smallest elements. Subtracting a
+    real multiple of the Bell triangle from the Gould triangle gives at most one
+    circular block of each strict sign per row. The Euler–Gompertz constant is the
+    unique multiplier giving both signs in every row. A polynomial barrier of degree d
+    permits at most d + 3 crossings, a bound attained in every degree. Down the first
+    column, successive sign changes have gaps asymptotic to half the logarithm of the
+    row index. Positive peaks and negative troughs both have sharp normalized
+    logarithmic rate −2π² relative to the Bell numbers.
   authors: ["The-Anh Vu-Le"]
   responsible_maintainers: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
