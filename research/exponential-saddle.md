@@ -48,7 +48,7 @@ The centered arc estimate has a gap equal to the minimum of $r^2e^{r-1}L^2/(2\pi
 $$
  4\pi(1+r+\pi)\sqrt{nr}\, e^{-H/20}\le e^{-H/25}.
 $$
-In detail, the model contribution on the central arc has prefactor of modulus $2\pi e^{G_*}$, and changing angular variables introduces $1/\sqrt{nr}$. Outside the central arc the original amplitude is bounded by $1+r+\pi+(r+\pi)e^{G_*-H/20}$. Multiplying by the angular length at most $\pi$, adding the central strip remainder and dividing by the prefactor and the Gaussian scale gives the stated conservative bound. Its prefactor has logarithm less than $u$ while $H/100\ge u$. [Effective contour estimates](effective-phase.md) · [Formal off-window bound](../GouldArcLoss.lean).
+In detail, the model contribution on the central arc has prefactor of modulus $2\pi e^{G_*}$, and changing angular variables introduces $1/\sqrt{nr}$. Outside the central arc the original amplitude is bounded by $1+r+\pi+(r+\pi)e^{G_*-H/20}$. Multiplying by the angular length at most $\pi$, adding the central strip remainder and dividing by the prefactor and the Gaussian scale gives the stated conservative bound. Its prefactor has logarithm less than $u$ while $H/100\ge u$. [Effective contour estimates](effective-phase.md) · [Formal off-window bound](../KnuthGould/ArcLoss.lean).
 
 The three errors sum to at most $e^{-H/100}$ using $H\ge10^6u$ and $V\ge1$. At integer indices $\rho_n/(4\pi n!|T|)=-\operatorname{Im}(e^{-i\Phi}Z/T)$. Taking an imaginary part thus incurs at most the same absolute error.
 

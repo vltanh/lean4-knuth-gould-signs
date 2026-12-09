@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "KnuthGouldChallenge.printed_row_four",
+    "KnuthGouldChallenge.euler_gompertz_integral",
+    "KnuthGouldChallenge.cyclic_variation",
+    "KnuthGouldChallenge.critical_cyclic_variation",
+    "KnuthGouldChallenge.unique_mixed_slope",
+    "KnuthGouldChallenge.uniform_ratio_error",
+    "KnuthGouldChallenge.polynomial_crossing_bound",
+    "KnuthGouldChallenge.polynomial_crossing_sharp",
+    "KnuthGouldChallenge.critical_horizontal_crossings",
+    "KnuthGouldChallenge.critical_minimum_row",
+    "KnuthGouldChallenge.first_upper_saddle",
+    "KnuthGouldChallenge.scalar_change_brackets",
+    "KnuthGouldChallenge.scalar_run_spacing",
+    "KnuthGouldChallenge.scalar_phase_count_bounded",
+    "KnuthGouldChallenge.scalar_count_asymptotic",
+    "KnuthGouldChallenge.scalar_signed_peak_rate",
+    "KnuthGouldChallenge.scalar_signed_peak_window"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

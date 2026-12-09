@@ -1,7 +1,9 @@
-import GouldScalarRuns
-import GouldCorrectedScore
-import GouldStirlingCoefficients
-import GouldPhaseVerdict
+module
+
+import all GouldScalarRuns
+import all KnuthGould.CorrectedScore
+import all KnuthGould.StirlingCoefficients
+import all KnuthGould.PhaseVerdict
 
 #print axioms KnuthGould.UpperEstimate.centered_bound
 #print axioms KnuthGould.scalar_gaussian_approximation_real

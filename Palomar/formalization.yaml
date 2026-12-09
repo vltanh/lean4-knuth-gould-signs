@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sign patterns in Knuth's Gould triangle"
+  description: >-
+    Every Gould row minus a real multiple of its Bell row has at most one circular block
+    of each strict sign. The Euler–Gompertz integral is the unique multiplier giving both
+    signs in every row. Polynomial barriers satisfy a sharp degree-dependent crossing bound.
+    In the first column, successive sign changes have half-logarithmic spacing, and
+    positive peaks and negative troughs have the same sharp logarithmic rate relative
+    to the Bell numbers.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.CV"]
+  msc2020: ["05A15", "05A20", "30E15"]
+
+sources:
+  - title: "Sign patterns in Knuth's Gould triangle"
+    type: original-proof
+    relationship: other
+    location: "docs/paper/knuth-gould-signs.md"
+    note: "The manuscript gives the row, spacing and peak arguments."
+  - title: "Interview with Don Knuth"
+    authors: ["Toufik Mansour"]
+    contributors:
+      - name: "Donald E. Knuth"
+        role: "problem proposer"
+    id: "doi:10.54550/ECA2021V1S1I9"
+    type: article
+    relationship: background
+    note: "Knuth discusses the signs in the table accompanying TAOCP §7.2.2.1, exercise 190."
+  - title: "Set partition asymptotics and a conjecture of Gould and Quaintance"
+    authors: ["Walaa Asakly", "Aubrey Blecher", "Charlotte Brennan", "Arnold Knopfmacher", "Toufik Mansour", "Stephan Wagner"]
+    location: "https://math.sun.ac.za/swagner/gould.pdf"
+    type: article
+    relationship: background
+    note: "Proves the scalar Gould-to-Bell ratio limit and an exponential convergence estimate."
+  - title: "Unbounded Oscillation of Euler-Gompertz Diophantine Errors from Bell and Gould Numbers"
+    authors: ["Michael R. Powers"]
+    id: "arXiv:2606.20721"
+    type: preprint
+    relationship: background
+    note: "Proves unbounded scalar oscillation with the opposite residual sign."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge covers the row recurrence, the Euler–Gompertz integral, cyclic variation,
+    the sharp polynomial crossing bounds, first-column changes and their asymptotics,
+    and the signed peak rate. The library also checks exact saddle coefficient identities,
+    determinant residues and sign transfer from phase inequalities. The higher-order
+    contour inequalities, exceptional-set estimates and 2-adic interpolation have
+    manuscript proofs. Finite sign tables use independent replay programs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Lean, Mathlib, the formalize-math-paper skill, Comparator and arithmetic replays."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+  notes: "Proof and verification tools are described in docs/CREDITS.md."
+
+fidelity:
+  divergences: >-
+    Lean counts the first row of width two as row zero. The first-column sequence uses the
+    scalar initial value at index one. The printed first row has the opposite sign. The change
+    count uses a strict upper endpoint. These conventions appear in the manuscript and Challenge.
+
+review:
+  status: "self-assessed"
+  notes: "The Challenge statements were checked against the manuscript and compared with the Solution."
+
+alignment:
+  namespace: "KnuthGouldChallenge"
+  statements:
+    - source: "The triangles and the sign question"
+      lean: "KnuthGouldChallenge.printed_row_four"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Circular signs and the critical slope"
+      lean: "KnuthGouldChallenge.euler_gompertz_integral"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Circular signs and the critical slope"
+      lean: "KnuthGouldChallenge.cyclic_variation"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Circular signs and the critical slope"
+      lean: "KnuthGouldChallenge.critical_cyclic_variation"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Circular signs and the critical slope"
+      lean: "KnuthGouldChallenge.unique_mixed_slope"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Circular signs and the critical slope"
+      lean: "KnuthGouldChallenge.uniform_ratio_error"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Polynomial barriers"
+      lean: "KnuthGouldChallenge.polynomial_crossing_bound"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Polynomial barriers"
+      lean: "KnuthGouldChallenge.polynomial_crossing_sharp"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Polynomial barriers"
+      lean: "KnuthGouldChallenge.critical_horizontal_crossings"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Polynomial barriers"
+      lean: "KnuthGouldChallenge.critical_minimum_row"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The first-column saddle and spacing of sign changes"
+      lean: "KnuthGouldChallenge.first_upper_saddle"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The first-column saddle and spacing of sign changes"
+      lean: "KnuthGouldChallenge.scalar_change_brackets"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The first-column saddle and spacing of sign changes"
+      lean: "KnuthGouldChallenge.scalar_run_spacing"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The first-column saddle and spacing of sign changes"
+      lean: "KnuthGouldChallenge.scalar_phase_count_bounded"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The first-column saddle and spacing of sign changes"
+      lean: "KnuthGouldChallenge.scalar_count_asymptotic"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Sharp size of signed peaks"
+      lean: "KnuthGouldChallenge.scalar_signed_peak_rate"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "Sharp size of signed peaks"
+      lean: "KnuthGouldChallenge.scalar_signed_peak_window"
+      module: "Palomar.Solution"
+      status: "proved"

@@ -55,15 +55,15 @@ At the Euler–Gompertz slope the minimal row behaves differently. Rows 2 and 4 
 
 | File | Mathematical role |
 | --- | --- |
-| `GouldShape.lean` | Actual triangles, the gap lemma and cyclic variation diminution at every slope |
-| `GouldInterlace.lean` | Disjoint gap witnesses, polynomial barriers and rational sharpness |
-| `GouldRatios.lean` | Quantitative nested enclosures, strict bracketing, uniqueness and uniform convergence |
-| `GouldMixed.lean` | Equality of the two column conventions and the single-sign alternative for off-critical parameters |
-| `GouldIntegral.lean` | Convergent Euler–Gompertz integral, bounded solution and its differential equation |
-| `GouldClassical.lean` | Change of variables to the usual exponential integral and convergence of its truncations |
-| `GouldFlow.lean` | Finite jet system, derivatives and exact initial data |
-| `GouldPositive.lean`, `GouldGrowth.lean` | Preservation of positive lower bounds and the bounded-derivative contradiction |
-| `GouldIdentification.lean` | Equality of the critical slope and the integral |
-| `GouldCertificate.lean` | Single-row integer certificates for rational bounds |
+| `KnuthGould/Shape.lean` | Actual triangles, the gap lemma and cyclic variation diminution at every slope |
+| `KnuthGould/Interlace.lean` | Disjoint gap witnesses, polynomial barriers and rational sharpness |
+| `KnuthGould/Ratios.lean` | Quantitative nested enclosures, strict bracketing, uniqueness and uniform convergence |
+| `KnuthGould/Mixed.lean` | Equality of the two column conventions and the single-sign alternative for off-critical parameters |
+| `KnuthGould/Integral.lean` | Convergent Euler–Gompertz integral, bounded solution and its differential equation |
+| `KnuthGould/Classical.lean` | Change of variables to the usual exponential integral and convergence of its truncations |
+| `KnuthGould/Flow.lean` | Finite jet system, derivatives and exact initial data |
+| `KnuthGould/Positive.lean`, `KnuthGould/Growth.lean` | Preservation of positive lower bounds and the bounded-derivative contradiction |
+| `KnuthGould/Identification.lean` | Equality of the critical slope and the integral |
+| `KnuthGould/Certificate.lean` | Single-row integer certificates for rational bounds |
 
-The two explicit sharpness modules are `GouldSharp.lean` (height 375 at the integral slope) and `GouldSharpness.lean` (every polynomial degree at slope 5/8).
+The two explicit sharpness modules are `KnuthGould/Sharp.lean` (height 375 at the integral slope) and `KnuthGould/Sharpness.lean` (every polynomial degree at slope 5/8).

@@ -36,7 +36,7 @@ $$
                   +\frac{1+r+\pi}{2} e^{-G}\right].
 $$
 
-Indeed, throughout the upper semicircle the residual generating function differs from $2\pi i k\exp(e^z)$ by at most $1+r+\pi$, with $k$ the nearest integer to $\operatorname{Im}z/(2\pi)$. At a tie either lateral choice suffices. This is the monodromy identity and the [principal strip bound](../GouldLocalization.lean). Here $0\le k\le K$, and the $k=0$ strip contributes only this bounded remainder. On the left half, $g\le1$. On the right half with $k\ge2$, the height is at least $3\pi$, so $g\le M_2$.
+Indeed, throughout the upper semicircle the residual generating function differs from $2\pi i k\exp(e^z)$ by at most $1+r+\pi$, with $k$ the nearest integer to $\operatorname{Im}z/(2\pi)$. At a tie either lateral choice suffices. This is the monodromy identity and the [principal strip bound](../KnuthGould/Localization.lean). Here $0\le k\le K$, and the $k=0$ strip contributes only this bounded remainder. On the left half, $g\le1$. On the right half with $k\ge2$, the height is at least $3\pi$, so $g\le M_2$.
 
 On the first strip of the right half, write $q(t)=t+r\sin t$. This is increasing, $q(\theta_0)=2\pi$ and $g'(t)=-r e^{r\cos t}\sin q(t)$. The part before the saddle has $\pi\le q\le2\pi$, where $g$ increases. It decreases for $2\pi\le q\le3\pi$. If $q\ge3\pi$ then $5\pi/2\le r\sin t\le3\pi$, so $g(t)\le0<G$. This also proves $g\le G$ on the central window. Away from that window the first-strip exponent is bounded by $M$. Integrate these pointwise bounds over at most $\pi$ radians and divide by $|T|=r^{-n}e^G/\sqrt{2\pi n|D|}$. In the code $\exp(M-G)$ is bounded by the sum of the exponentials of the listed candidates minus $G$, and $K$ by $(r+\pi)/(2\pi)$.
 

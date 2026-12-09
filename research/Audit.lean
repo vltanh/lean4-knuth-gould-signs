@@ -1,5 +1,7 @@
-import KnuthGould
-import GouldRatioResidues
+module
+
+import all KnuthGould
+import all KnuthGould.RatioResidues
 
 #print axioms KnuthGould.integral_eq_critical
 #print axioms KnuthGould.eulerGompertz_exactly_two

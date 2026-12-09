@@ -1,12 +1,17 @@
-import GouldCorrectedCrossings
-import GouldUpperEstimate
-import GouldModelIdentity
-import GouldRunTransferApplication
+module
+
+public import KnuthGould.CorrectedCrossings
+public import KnuthGould.UpperEstimate
+public import KnuthGould.ModelIdentity
+public import KnuthGould.RunTransferApplication
 
 /-! Unconditional asymptotic spacing of the actual first-column sign changes. -/
 
+@[expose] public section
+
 namespace KnuthGould
 open Real Filter Saddle SaddleWindow Contour
+open Set
 open scoped Topology
 noncomputable section
 
@@ -53,6 +58,15 @@ theorem scalar_all_changes :
     ∀ᶠ n : ℕ in atTop, ChangeAt rho n ↔
       ∃ (t : ℝ) (j : ℤ), gaussianPhase t=j*π ∧ CrossingMark rho j t n :=
   Contour.scalar_change_iff_crossing_mark scalar_gaussian_approximation
+
+/-- The first-column change marks, in order and without intervening changes. -/
+theorem scalar_successive_spacing :
+    ∃ m : ℕ → ℕ, Tendsto m atTop atTop ∧
+      (∀ᶠ j : ℕ in atTop, m j < m (j + 1) ∧ ChangeAt rho (m j) ∧ ChangeAt rho (m (j + 1)) ∧
+        ∀ k ∈ Ioo (m j) (m (j + 1)), ¬ ChangeAt rho k) ∧
+      Tendsto (fun j => ((m (j + 1) : ℝ) - (m j : ℝ)) / log (m j)) atTop (𝓝 (1 / 2 : ℝ)) :=
+  Saddle.successive_spacing (integerSineEstimate_of_gaussian_approximation
+    scalar_gaussian_approximation)
 
 theorem scalar_phase_count :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, |(changeCount rho n:ℝ)-gaussianPhase n/π| ≤ C :=

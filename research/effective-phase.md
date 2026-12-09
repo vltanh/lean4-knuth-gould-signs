@@ -17,7 +17,7 @@ For $u\ge1000$, $a>0$: when $a\le0$, $x=r e^a\le(|a|+2\pi)e^a\le2\pi$. Since $r\
 
 Take $V=u$, $h=\sqrt{r/x}$, $L=V/\sqrt{xr}$, and $v=\sqrt{xr}(\theta-\theta_0)$. On $|\theta-\theta_0|\le L$ the orbit's height differs from $b=2\pi-\theta_0$ by at most $rL=hu<1$. In particular this whole window is in sheet one, between heights $\pi$ and $3\pi$, and lies within the upper semicircle. The sheet formula gives $F(z)=2\pi i\exp(e^z)+E(z)$ with $|E(z)|\le1+r+\pi$ there.
 
-At distance at least $L$ from $\theta_0$, the explicit [off-window lemma](../GouldArcLoss.lean) bounds $|F|$ by $1+r+\pi+(r+\pi)\exp(\max(1,G_*-d))$, where
+At distance at least $L$ from $\theta_0$, the explicit [off-window lemma](../KnuthGould/ArcLoss.lean) bounds $|F|$ by $1+r+\pi+(r+\pi)\exp(\max(1,G_*-d))$, where
 $$
  d=\min\left(\frac{r^2 e^{r-1}L^2}{2\pi},\frac{e^r}8,
                          \frac{\pi^2 e^{r-1}}{4r}\right).
