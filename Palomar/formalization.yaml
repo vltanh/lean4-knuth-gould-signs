@@ -66,11 +66,23 @@ status:
 automation:
   methods:
     - method: agent
-      tool_setup: "Lean, Mathlib, the formalize-math-paper skill, Comparator and arithmetic replays."
+      framework: "OpenAI ChatGPT"
+      models: ["ChatGPT 6 Pro"]
+      tool_setup: "Assisted with developing the pen-and-paper proof."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-  notes: "Proof and verification tools are described in docs/CREDITS.md."
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.2-sol"]
+      tool_setup: >-
+        Used the formalize-math-paper skill to organize the Lean modules and prepare the
+        Palomar Challenge and Solution. Ran Lean builds, axiom audits, Comparator checks
+        and the exact row sign replay. Prepared the manuscript and README.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+  notes: "See docs/CREDITS.md for the AI workflow, proof checks and certificate replays."
 
 fidelity:
   divergences: >-
